@@ -619,6 +619,17 @@ $script:Tweaks = @(
                   <TextBlock Style="{StaticResource Muted}" Text="Reperes : la plupart des joueurs PC competitifs sont entre 30 et 60 cm/360 (eDPI 40 a 65). Souris a 1000 Hz minimum, DPI entre 400 et 1600, et garde la meme sensibilite X et Y. Fortnite lit la souris en brut : l'acceleration Windows ne touche que les menus, mais la couper garde le meme ressenti partout."/>
                 </StackPanel>
               </Border>
+              <Border Style="{StaticResource Card}">
+                <StackPanel>
+                  <TextBlock Text="Clavier SteelSeries Apex Pro Mini" Style="{StaticResource H}"/>
+                  <TextBlock x:Name="ApexStatus" TextWrapping="Wrap" LineHeight="20" Margin="0,0,0,10"/>
+                  <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                    <Button x:Name="BtnOpenGG" Content="Ouvrir SteelSeries GG"/>
+                    <Button x:Name="BtnApexCheck" Content="Detecter a nouveau" Style="{StaticResource Ghost}"/>
+                  </StackPanel>
+                  <TextBlock x:Name="ApexGuide" TextWrapping="Wrap" LineHeight="21"/>
+                </StackPanel>
+              </Border>
             </StackPanel>
           </ScrollViewer>
         </DockPanel>
@@ -982,6 +993,58 @@ function Refresh-Info {
     else { $ui.FnPath.Text = 'Fortnite non detecte (installation Epic Games introuvable). Les reglages lies a l''executable seront ignores.' }
 }
 
+function Get-GGExe {
+    $paths = @(
+        (Join-Path $env:ProgramFiles 'SteelSeries\GG\SteelSeriesGG.exe'),
+        (Join-Path ${env:ProgramFiles(x86)} 'SteelSeries\GG\SteelSeriesGG.exe'),
+        (Join-Path $env:ProgramFiles 'SteelSeries\SteelSeries Engine 3\SteelSeriesEngine3.exe')
+    )
+    foreach ($p in $paths) { if ($p -and (Test-Path -LiteralPath $p)) { return $p } }
+    return $null
+}
+
+function Update-ApexStatus {
+    $devs = @(Get-CimInstance Win32_PnPEntity -Filter "DeviceID LIKE '%VID_1038%'" -ErrorAction SilentlyContinue)
+    $apex = $devs | Where-Object { $_.Name -match 'Apex' } | Select-Object -First 1
+    $kb   = $devs | Where-Object { $_.PNPClass -eq 'Keyboard' } | Select-Object -First 1
+    if ($apex)   { $t = "Clavier detecte : $($apex.Name)" }
+    elseif ($kb) { $t = 'Clavier SteelSeries detecte.' }
+    else         { $t = 'Aucun clavier SteelSeries detecte. Branche-le en USB directement sur le PC (pas via un hub), puis clique sur "Detecter a nouveau".' }
+    $gg = Get-GGExe
+    if ($gg) { $t += "`nSteelSeries GG est installe." ; $ui.BtnOpenGG.Content = 'Ouvrir SteelSeries GG' }
+    else     { $t += "`nSteelSeries GG n'est pas installe : il est indispensable pour regler l'Apex Pro Mini."; $ui.BtnOpenGG.Content = 'Telecharger SteelSeries GG' }
+    $ui.ApexStatus.Text = $t
+}
+
+function Open-GG {
+    $gg = Get-GGExe
+    if ($gg) { Start-Process -FilePath $gg; Write-Log 'SteelSeries GG ouvert : va dans Engine > Apex Pro Mini.' }
+    else { Start-Process 'https://steelseries.com/gg'; Write-Log 'Page de telechargement de SteelSeries GG ouverte.' }
+}
+
+$script:ApexGuideText = @"
+Reglages conseilles dans SteelSeries GG > Engine > Apex Pro Mini :
+
+1. Actionnement (OmniPoint) - touche par touche
+   - Deplacements (ZQSD en AZERTY / WASD en QWERTY) : 1.0 a 1.5 mm, pour ne pas bouger par erreur.
+   - Construction, edition, armes : 0.6 a 1.0 mm, pour plus de reactivite.
+   - Descends par petits pas : trop bas = fausses frappes quand tu poses les doigts.
+
+2. Rapid Trigger / Rapid Tap (si ton modele ou ton firmware le propose)
+   - A activer sur les touches de deplacement : arrets et changements de direction instantanes.
+   - Mets d'abord le firmware a jour dans GG, sinon l'option peut ne pas apparaitre.
+
+3. Mode jeu : bloque la touche Windows pour ne plus sortir de la partie par accident.
+
+4. Profil : enregistre-le dans la memoire du clavier, il marche alors meme sans GG ouvert.
+
+5. Clavier 60 % : pas de touches F ni de fleches, et la couche FN est lente en combat.
+   Garde tes binds Fortnite sur les touches principales (ex. edit sur F ou G, pieges sur 5-6).
+
+6. Branchement : port USB a l'arriere du PC (carte mere), cable d'origine, pas de hub.
+   Les reglages "Repetition clavier" et "Ports USB : pas de mise en veille" ci-dessus completent le tout.
+"@
+
 function Run-Safe([scriptblock]$Body) {
     try { & $Body } catch { Write-Log "Erreur : $($_.Exception.Message)"; Set-Busy $false }
 }
@@ -1008,6 +1071,8 @@ $ui.BtnOpenIni.Add_Click({ Run-Safe {
 $ui.BtnRestore.Add_Click({ Run-Safe { Restore-All } })
 $ui.BtnRestorePoint.Add_Click({ Run-Safe { Set-Busy $true; New-RestorePoint; Update-BackupInfo; Set-Busy $false } })
 $ui.BtnOpenData.Add_Click({ Run-Safe { Start-Process explorer.exe $script:DataDir } })
+$ui.BtnOpenGG.Add_Click({ Run-Safe { Open-GG } })
+$ui.BtnApexCheck.Add_Click({ Run-Safe { Update-ApexStatus; Write-Log 'Detection du clavier terminee.' } })
 $ui.TxtDpi.Add_TextChanged({ Run-Safe { Update-Calc } })
 $ui.TxtSens.Add_TextChanged({ Run-Safe { Update-Calc } })
 
@@ -1020,5 +1085,7 @@ $script:Window.Add_ContentRendered({
     Refresh-Info
     Update-BackupInfo
     Update-Calc
+    $ui.ApexGuide.Text = $script:ApexGuideText
+    try { Update-ApexStatus } catch { $ui.ApexStatus.Text = 'Detection du clavier indisponible.' }
 })
 [void]$script:Window.ShowDialog()

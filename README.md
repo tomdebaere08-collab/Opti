@@ -20,7 +20,7 @@ Si Windows bloque le fichier, fais clic droit, **Propriétés**, coche **Débloq
 | **Tableau de bord** | Infos du PC et de la connexion (avec une alerte si tu es en Wi-Fi). Test de ping, gigue et perte de paquets vers ta box et les 8 régions Fortnite, avec la meilleure région conseillée. Optimisation en 1 clic, avec un point de restauration créé avant. |
 | **Réseau** | Bridage réseau multimédia retiré, Nagle désactivé, priorité QoS DSCP 46 pour Fortnite, paramètres TCP sains, carte réseau jamais en veille. En option : Ethernet économique (EEE) désactivé et DNS Cloudflare. |
 | **Système et latence** | Plan Performances ultimes, Mode Jeu, enregistrement Game DVR désactivé, priorité MMCSS « Games », HAGS en option, nettoyage des fichiers temporaires et des logs. Le cache des shaders est gardé. |
-| **Souris et clavier** | Accélération souris coupée, pointeur à 6/11, répétition clavier au plus rapide, popups des touches rémanentes bloqués, ports USB jamais en veille. Calculateur eDPI et cm/360. |
+| **Souris et clavier** | Accélération souris coupée, pointeur à 6/11, répétition clavier au plus rapide, popups des touches rémanentes bloqués, ports USB jamais en veille. Calculateur eDPI et cm/360. Section **SteelSeries Apex Pro Mini** : détection du clavier, ouverture de SteelSeries GG et réglages conseillés (actionnement, Rapid Trigger, mode jeu). |
 | **Fortnite** | Priorité CPU haute à chaque lancement, GPU haute performance (PC portable), optimisations plein écran (option). Limite FPS et accélération souris écrites dans la config du jeu. |
 | **Restauration** | Remet **tout** comme avant : registre, plan d'alimentation, DNS, QoS, carte réseau et config Fortnite. Crée aussi un point de restauration Windows. |
 
