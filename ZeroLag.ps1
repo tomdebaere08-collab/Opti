@@ -556,6 +556,7 @@ $script:Tweaks = @(
                 <TextBlock Style="{StaticResource Muted}" Margin="0,0,0,12"
                   Text="Applique toutes les optimisations marquees (recommande) dans les onglets. Chaque valeur d'origine est sauvegardee pour pouvoir tout annuler."/>
                 <CheckBox x:Name="ChkRestorePoint" IsChecked="True" Content="Creer d'abord un point de restauration Windows (conseille, ~30 s)"/>
+                <CheckBox x:Name="ChkFnGraphics" IsChecked="True" Content="Optimiser aussi les graphismes de Fortnite (preset choisi dans l'onglet Fortnite, Competitif par defaut)"/>
                 <StackPanel Orientation="Horizontal">
                   <Button x:Name="BtnOneClick" Content="Optimiser maintenant" FontSize="15" Padding="22,11"/>
                   <Button x:Name="BtnPing" Content="Tester mon ping Fortnite" Style="{StaticResource Ghost}"/>
@@ -648,20 +649,29 @@ $script:Tweaks = @(
               <StackPanel x:Name="PanelFortnite"/>
               <Border Style="{StaticResource Card}">
                 <StackPanel>
-                  <TextBlock Text="Fichier de configuration du jeu" Style="{StaticResource H}"/>
-                  <TextBlock Style="{StaticResource Muted}" Margin="0,0,0,10"
-                    Text="Fixe la limite d'images et coupe l'acceleration souris dans GameUserSettings.ini (Fortnite doit etre ferme). Conseil : limite = frequence de ton ecran ou un peu au-dessus, sans V-Sync. 0 = illimite."/>
-                  <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                  <TextBlock Text="Optimiser les graphismes de Fortnite" Style="{StaticResource H}"/>
+                  <TextBlock Style="{StaticResource Muted}" Margin="0,0,0,12"
+                    Text="Ecrit directement les reglages dans la config du jeu (GameUserSettings.ini). Fortnite doit etre ferme. L'original est sauvegarde et restaurable."/>
+                  <RadioButton x:Name="RbCompet" GroupName="Preset" IsChecked="True" Foreground="#E8ECF2" Margin="0,0,0,8">
+                    <TextBlock TextWrapping="Wrap"><Run FontWeight="SemiBold" Text="Competitif - mode Performance (FPS maximum)"/><LineBreak/><Run Foreground="#8C96A8" Text="Le choix des joueurs pro : rendu leger, tout au minimum sauf la distance d'affichage, pas d'herbe ni de flou. Ideal pour builder/editer et pour les PC moyens ou portables."/></TextBlock>
+                  </RadioButton>
+                  <RadioButton x:Name="RbBalanced" GroupName="Preset" Foreground="#E8ECF2" Margin="0,0,0,8">
+                    <TextBlock TextWrapping="Wrap"><Run FontWeight="SemiBold" Text="Equilibre - DirectX 12 (bon PC)"/><LineBreak/><Run Foreground="#8C96A8" Text="Image plus propre, ombres et Lumen coupes pour garder des FPS eleves et stables. Pour carte graphique recente (RTX 2060 / RX 6600 ou mieux)."/></TextBlock>
+                  </RadioButton>
+                  <RadioButton x:Name="RbFpsOnly" GroupName="Preset" Foreground="#E8ECF2" Margin="0,0,0,12">
+                    <TextBlock TextWrapping="Wrap"><Run FontWeight="SemiBold" Text="Juste la limite FPS"/><LineBreak/><Run Foreground="#8C96A8" Text="Ne touche pas a tes graphismes : seulement limite d'images, V-Sync et flou de mouvement desactives."/></TextBlock>
+                  </RadioButton>
+                  <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
                     <TextBlock Text="Limite FPS" VerticalAlignment="Center" Margin="0,0,8,0"/>
                     <TextBox x:Name="TxtFps" Width="80" Text="240"/>
                     <TextBlock x:Name="HzHint" VerticalAlignment="Center" Margin="12,0,0,0" Style="{StaticResource Muted}"/>
                   </StackPanel>
                   <StackPanel Orientation="Horizontal">
-                    <Button x:Name="BtnApplyIni" Content="Ecrire dans la config"/>
+                    <Button x:Name="BtnApplyIni" Content="Optimiser Fortnite"/>
                     <Button x:Name="BtnOpenIni" Content="Ouvrir le dossier" Style="{StaticResource Ghost}"/>
                   </StackPanel>
                   <TextBlock Style="{StaticResource Muted}" Margin="0,12,0,0"
-                    Text="Dans le jeu : mode Performance ou DirectX 12, Plein ecran, Reflex NVIDIA = Active + Boost, V-Sync desactive, region de matchmaking = celle avec le meilleur ping du tableau de bord."/>
+                    Text="A verifier une fois dans le jeu : Mode fenetre = Plein ecran, resolution = celle de ton ecran, NVIDIA Reflex Low Latency = Active + Boost (cartes NVIDIA), region de matchmaking = la meilleure du test de ping. La limite FPS conseillee est indiquee a cote de la case (frequence de ton ecran)."/>
                 </StackPanel>
               </Border>
             </StackPanel>
@@ -925,11 +935,52 @@ function Start-PingTest {
     Set-Busy $false
 }
 
+function Remove-IniValue($Lines, [string]$Section, [string]$Key) {
+    $header = "[$Section]"; $in = $false
+    for ($i = 0; $i -lt $Lines.Count; $i++) {
+        $t = $Lines[$i].Trim()
+        if ($t.StartsWith('[')) { $in = ($t -eq $header); continue }
+        if ($in -and $Lines[$i] -match ('^\s*' + [regex]::Escape($Key) + '\s*=')) { $Lines.RemoveAt($i); $i-- }
+    }
+}
+
+function Get-FortnitePreset([string]$Name) {
+    # Echelle Unreal : 0 = Bas, 1 = Moyen, 2 = Eleve, 3 = Epique
+    switch ($Name) {
+        'Compet' {
+            return @{
+                Label = 'Competitif (mode Performance)'
+                Rhi = 'dx11'; FeatureLevel = 'es31'
+                Bools = @{ bShowGrass = 'False'; bRayTracing = 'False' }
+                Scal = @{ ResolutionQuality = '100.000000'; ViewDistanceQuality = 2; AntiAliasingQuality = 0; ShadowQuality = 0
+                          GlobalIlluminationQuality = 0; ReflectionQuality = 0; PostProcessQuality = 0; TextureQuality = 0
+                          EffectsQuality = 0; FoliageQuality = 0; ShadingQuality = 0 }
+            }
+        }
+        'Balanced' {
+            return @{
+                Label = 'Equilibre (DirectX 12)'
+                Rhi = 'dx12'; FeatureLevel = $null
+                Bools = @{ bShowGrass = 'False'; bRayTracing = 'False' }
+                Scal = @{ ResolutionQuality = '100.000000'; ViewDistanceQuality = 3; AntiAliasingQuality = 1; ShadowQuality = 0
+                          GlobalIlluminationQuality = 0; ReflectionQuality = 0; PostProcessQuality = 0; TextureQuality = 2
+                          EffectsQuality = 1; FoliageQuality = 0; ShadingQuality = 1 }
+            }
+        }
+    }
+    return $null
+}
+
 function Apply-FortniteIni {
-    if (Test-FortniteRunning) { [System.Windows.MessageBox]::Show('Ferme Fortnite avant de modifier sa configuration.', $script:AppName) | Out-Null; return }
-    if (-not (Test-Path -LiteralPath $script:FnIni)) { Write-Log "Config Fortnite introuvable ($($script:FnIni)). Lance le jeu une fois puis recommence."; return }
+    if (Test-FortniteRunning) { [System.Windows.MessageBox]::Show('Ferme Fortnite avant de l''optimiser.', $script:AppName) | Out-Null; return }
+    if (-not (Test-Path -LiteralPath $script:FnIni)) { Write-Log "Config Fortnite introuvable ($($script:FnIni)). Lance le jeu une fois, quitte-le, puis recommence."; return }
     $fps = 0
-    if (-not [int]::TryParse($ui.TxtFps.Text.Trim(), [ref]$fps) -or $fps -lt 0 -or $fps -gt 1000) { Write-Log 'Limite FPS invalide (0 a 1000).'; return }
+    if (-not [int]::TryParse($ui.TxtFps.Text.Trim(), [ref]$fps) -or $fps -lt 0 -or $fps -gt 1000) { Write-Log 'Limite FPS invalide (0 a 1000, 0 = illimite).'; return }
+    if ($ui.RbCompet.IsChecked) { $preset = Get-FortnitePreset 'Compet' }
+    elseif ($ui.RbBalanced.IsChecked) { $preset = Get-FortnitePreset 'Balanced' }
+    else { $preset = $null }
+
+    Set-Busy $true
     try {
         if (-not (Test-Path -LiteralPath $script:IniBackup)) { Copy-Item -LiteralPath $script:FnIni -Destination $script:IniBackup -Force }
         $script:State.Extras['Ini'] = $true
@@ -937,13 +988,26 @@ function Apply-FortniteIni {
         $f = Read-TextFilePreserve $script:FnIni
         $sec = '/Script/FortniteGame.FortGameUserSettings'
         Set-IniValue $f.Lines $sec 'FrameRateLimit' ('{0}.000000' -f $fps)
+        Set-IniValue $f.Lines $sec 'bUseVSync' 'False'
+        Set-IniValue $f.Lines $sec 'bMotionBlur' 'False'
         Set-IniValue $f.Lines $sec 'bDisableMouseAcceleration' 'True'
+        $txt = "limite $fps FPS, V-Sync et flou de mouvement coupes"
+        if ($preset) {
+            foreach ($k in $preset.Bools.Keys) { Set-IniValue $f.Lines $sec $k $preset.Bools[$k] }
+            foreach ($k in $preset.Scal.Keys)  { Set-IniValue $f.Lines 'ScalabilityGroups' "sg.$k" ([string]$preset.Scal[$k]) }
+            Set-IniValue $f.Lines 'D3DRHIPreference' 'PreferredRHI' $preset.Rhi
+            if ($preset.FeatureLevel) { Set-IniValue $f.Lines 'D3DRHIPreference' 'PreferredFeatureLevel' $preset.FeatureLevel }
+            else { Remove-IniValue $f.Lines 'D3DRHIPreference' 'PreferredFeatureLevel' }
+            $txt = "preset $($preset.Label), $txt"
+        }
         [IO.File]::WriteAllText($script:FnIni, ($f.Lines -join "`r`n"), $f.Encoding)
-        Write-Log "Config Fortnite mise a jour : limite $fps FPS, acceleration souris coupee."
+        Write-Log "Fortnite optimise : $txt."
+        Write-Log 'Lance le jeu : le premier chargement peut etre un peu plus long (compilation des shaders), c''est normal.'
         Update-BackupInfo
     } catch {
         Write-Log "Echec de l'ecriture de la config : $($_.Exception.Message)"
     }
+    Set-Busy $false
 }
 
 function Update-Calc {
@@ -968,7 +1032,7 @@ function Refresh-Info {
         $plan = ((powercfg /getactivescheme | Out-String) -replace '.*\(', '' -replace '\).*', '').Trim()
         $hz = ($gpus | Where-Object { $_.CurrentRefreshRate } | Select-Object -First 1).CurrentRefreshRate
         $txt = "Windows : $($os.Caption)`nProcesseur : $cpu`nCarte graphique : $(($gpus | ForEach-Object Name) -join ', ')`nMemoire : $ram Go`nPlan d'alimentation : $plan"
-        if ($hz) { $txt += "`nEcran : $hz Hz"; $ui.HzHint.Text = "Ton ecran : $hz Hz" }
+        if ($hz) { $txt += "`nEcran : $hz Hz"; $ui.HzHint.Text = "Ton ecran : $hz Hz - conseille : $hz ou un peu plus"; if (-not $script:FpsSet) { $ui.TxtFps.Text = [string]([math]::Max([int]$hz, 60)); $script:FpsSet = $true } }
         $ui.SysInfo.Text = $txt
     } catch { $ui.SysInfo.Text = 'Infos systeme indisponibles.' }
 
@@ -1061,6 +1125,7 @@ $ui.BtnApplyFortnite.Add_Click({ Run-Safe { Invoke-Tweaks (Get-TweaksFor 'Fortni
 $ui.BtnOneClick.Add_Click({ Run-Safe {
     if ($ui.ChkRestorePoint.IsChecked) { Set-Busy $true; New-RestorePoint; Set-Busy $false }
     Invoke-Tweaks ($script:Tweaks | Where-Object { $_.Recommended })
+    if ($ui.ChkFnGraphics.IsChecked) { Apply-FortniteIni }
 } })
 $ui.BtnPing.Add_Click({ Run-Safe { Start-PingTest } })
 $ui.BtnApplyIni.Add_Click({ Run-Safe { Apply-FortniteIni } })

@@ -21,7 +21,7 @@ Si Windows bloque le fichier, fais clic droit, **Propriétés**, coche **Débloq
 | **Réseau** | Bridage réseau multimédia retiré, Nagle désactivé, priorité QoS DSCP 46 pour Fortnite, paramètres TCP sains, carte réseau jamais en veille. En option : Ethernet économique (EEE) désactivé et DNS Cloudflare. |
 | **Système et latence** | Plan Performances ultimes, Mode Jeu, enregistrement Game DVR désactivé, priorité MMCSS « Games », HAGS en option, nettoyage des fichiers temporaires et des logs. Le cache des shaders est gardé. |
 | **Souris et clavier** | Accélération souris coupée, pointeur à 6/11, répétition clavier au plus rapide, popups des touches rémanentes bloqués, ports USB jamais en veille. Calculateur eDPI et cm/360. Section **SteelSeries Apex Pro Mini** : détection du clavier, ouverture de SteelSeries GG et réglages conseillés (actionnement, Rapid Trigger, mode jeu). |
-| **Fortnite** | Priorité CPU haute à chaque lancement, GPU haute performance (PC portable), optimisations plein écran (option). Limite FPS et accélération souris écrites dans la config du jeu. |
+| **Fortnite** | **Presets graphiques écrits dans la config du jeu** : Compétitif (mode Performance, FPS max), Équilibré (DirectX 12) ou juste la limite FPS. V-Sync, flou de mouvement et accélération souris coupés. La limite FPS se cale sur la fréquence de ton écran. S'y ajoutent la priorité CPU haute, le GPU haute performance et, en option, la désactivation des optimisations plein écran. |
 | **Restauration** | Remet **tout** comme avant : registre, plan d'alimentation, DNS, QoS, carte réseau et config Fortnite. Crée aussi un point de restauration Windows. |
 
 Les valeurs d'origine sont sauvegardées dans `%LOCALAPPDATA%\ZeroLag\sauvegarde.json`.
