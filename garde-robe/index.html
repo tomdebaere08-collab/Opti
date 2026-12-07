@@ -72,7 +72,7 @@ button.slot:hover{border-color:var(--red)}
 <div class="wrap">
  <div class="hd">
   <div><span class="lab">Le vestiaire de Tom</span><h1>Ma garde-robe</h1><p id="count">Tes vêtements, chaussures et parfums, et quoi mettre aujourd'hui.</p></div>
-  <nav class="nav" aria-label="Sections"><a href="#tenue"><i>01</i>Tenue</a><a href="#ajouter"><i>02</i>Ajouter</a><a href="#affaires"><i>03</i>Affaires</a><a href="#parfums"><i>04</i>Parfums</a><a href="#acheter"><i>05</i>À acheter</a></nav>
+  <nav class="nav" aria-label="Sections"><a href="#tenue"><i>01</i>Tenue</a><a href="#routines"><i>02</i>Routines</a><a href="#ajouter"><i>03</i>Ajouter</a><a href="#affaires"><i>04</i>Affaires</a><a href="#parfums"><i>05</i>Parfums</a><a href="#acheter"><i>06</i>À acheter</a></nav>
  </div>
  <section class="panel" id="tenue" aria-labelledby="t-tenue">
   <div class="ctl">
@@ -134,6 +134,42 @@ select option{background:#111}
 .ph-img{display:block;width:100%;object-fit:cover;border-radius:10px;background:var(--line)}
 @media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+.rt{background:#080808;border-bottom:1px solid var(--line)}
+.rth{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 28px;margin-bottom:22px}
+.streak{text-align:right}
+.streak b{display:block;font:400 clamp(40px,6vw,60px)/1 'Instrument Serif',Georgia,serif}
+.streak span{font-size:14px;color:var(--mut)}
+.rtg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rtc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 10px}
+.rtc header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+.rtc h3{margin:0;font:400 28px/1.1 'Instrument Serif',Georgia,serif}
+.rtc .when{font-size:14px;color:var(--mut);white-space:nowrap}
+.rtc .bar{height:3px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0 6px}
+.rtc .bar i{display:block;height:100%;background:var(--ink);transition:width .3s}
+.chk{list-style:none;margin:0;padding:0}
+.chk button{width:100%;display:flex;align-items:center;gap:12px;min-height:50px;padding:6px 0;background:none;border:0;border-bottom:1px solid #1c1c1c;text-align:left;font-size:16px}
+.chk li:last-child button{border-bottom:0}
+.chk .bx{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid #4a4a4a;display:grid;place-items:center;font-size:14px;font-weight:700;color:#050505}
+.chk button[aria-pressed=true] .bx{background:var(--ink);border-color:var(--ink)}
+.chk button[aria-pressed=true] .tx{color:var(--mut);text-decoration:line-through}
+.coif{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:14px}
+.coif label{font-weight:500}
+.coif input{min-height:48px;font-size:16px;padding:0 12px;border-radius:12px;border:1px solid #333;background:#0b0b0b;color:var(--ink);color-scheme:dark}
+.coif p{margin:0}
+@media(max-width:900px){.rtg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.streak{text-align:left;display:flex;align-items:baseline;gap:10px}.streak b{font-size:44px}}
+</style>
+<section class="band rt" id="routines" aria-labelledby="t-rt"><div class="wrap">
+ <div class="rth"><div><span class="lab">Les routines</span><h2 id="t-rt">Prendre soin de toi</h2><p class="hint" id="rtday" style="font-size:15px"></p></div><div class="streak"><b id="rtstreak">0</b><span id="rtstreakl">jour de suite</span></div></div>
+ <div class="rtg">
+  <div class="rtc"><header><h3>Le matin</h3><span class="when">6h10, départ 6h50</span></header><div class="bar"><i id="bm"></i></div><ul class="chk" id="cm"></ul></div>
+  <div class="rtc"><header><h3>Le soir</h3><span class="when">21h45, au lit 22h15</span></header><div class="bar"><i id="bs"></i></div><ul class="chk" id="cs"></ul></div>
+  <div class="rtc"><header><h3>Le dimanche</h3><span class="when">Une fois par semaine</span></header><div class="bar"><i id="bw"></i></div><ul class="chk" id="cw"></ul></div>
+ </div>
+ <div class="coif"><label for="coif">Dernier passage chez le coiffeur</label><input type="date" id="coif"><p id="coifl"></p></div>
+</div></section>
+
 <main class="band"><div class="wrap two">
 <section id="ajouter" aria-labelledby="t-add">
  <span class="lab">La collection</span><h2 id="t-add">Ajouter une pièce</h2>
@@ -748,7 +784,7 @@ function renderPf(){
  $('season').innerHTML='<span class="lab">La saison</span><h3>'+S.l+'</h3><p>'+S.txt+'</p><div class="fams">'+S.fam.map(f=>'<span class="fam"><i style="background:'+FAMC[f]+'"></i>'+f+'</span>').join('')+'</div><dl class="kv"><dt>Concentration</dt><dd>'+S.conc+'</dd><dt>Dose</dt><dd>'+S.spr+' pulvérisations, 1 de moins au boulot</dd></dl>';
  const mine=items.filter(i=>i.cat==='parfum'&&i.et==='ok');
  let h='<span class="lab">Dans ta collection</span><h3>Ce que tu portes en '+S.l.toLowerCase()+'</h3>';
- if(!mine.length)h+='<p>Ajoute tes parfums dans la section 02 : je te dirai lequel porter selon la saison et le moment.</p>';
+ if(!mine.length)h+='<p>Ajoute tes parfums dans la section 03 : je te dirai lequel porter selon la saison et le moment.</p>';
  else{
   const best=w=>mine.slice().sort((a,b)=>pScore(b,seas,w)-pScore(a,seas,w))[0];
   const line=(lab,i)=>{const f=famOf(i),ok=S.fam.includes(f);return '<div>'+bottle(f)+'<div><small>'+lab+'</small><b>'+esc(title(i))+'</b><small>'+(f?esc(f)+(ok?', parfait pour cette saison':', pas idéal en '+S.l.toLowerCase()+' mais ça passe'):'Famille inconnue')+'</small></div></div>'};
@@ -769,7 +805,53 @@ $('picks').onclick=e=>{
  toast('Ajouté : '+p[0]+' '+p[1]);if(wasEmpty)outfit={};renderAll();
 };
 
-renderTop();renderForm();renderAll();
+/* ---- Routines ---- */
+const RT={
+ m:[['douche','Douche et déo'],['visage','Visage : nettoyant puis crème'],['dents','Dents brossées'],['cheveux','Cheveux coiffés, barbe nette'],['parfum','Parfum : 1 à 2 pulvérisations'],['tenue','Tenue du jour enfilée']],
+ s:[['visage','Visage : nettoyant puis crème'],['dents','Dents et fil dentaire'],['habits','Vêtements de demain prêts'],['tel','Téléphone posé, au lit']],
+ w:[['ongles','Ongles coupés'],['barbe','Barbe taillée ou rasage'],['baskets','Baskets nettoyées'],['linge','Lessive, vêtements défroissés']]
+};
+const RK='garderobe-routines';
+const JOURS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const pd=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null};
+const weekKey=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7));return ymd(x)};
+function cleanRt(o){
+ const r={d:{},w:{},coif:''};if(!o||typeof o!=='object')return r;
+ const keys=k=>RT[k].map(x=>x[0]);const arr=(a,k)=>Array.isArray(a)?a.filter(x=>keys(k).includes(x)):[];
+ if(o.d&&typeof o.d==='object')for(const k of Object.keys(o.d).filter(pd).sort().slice(-40)){const v=o.d[k]||{};r.d[k]={m:arr(v.m,'m'),s:arr(v.s,'s')}}
+ if(o.w&&typeof o.w==='object')for(const k of Object.keys(o.w).filter(pd).sort().slice(-8))r.w[k]=arr(o.w[k],'w');
+ if(pd(o.coif))r.coif=o.coif;return r;
+}
+let rt=(()=>{try{return cleanRt(JSON.parse(localStorage.getItem(RK)||'null'))}catch(e){return cleanRt(null)}})();
+function saveRt(){
+ rt=cleanRt(rt);
+ if(mode==='db'&&col){const body=JSON.parse(JSON.stringify(rt));write('routines',()=>col.doc('routines').set(body))}
+ try{localStorage.setItem(RK,JSON.stringify(rt))}catch(e){}
+}
+function dayDone(k){const v=rt.d[k];return !!v&&v.m.length===RT.m.length&&v.s.length===RT.s.length}
+function streak(){const now=new Date();let n=0,d=new Date(now.getFullYear(),now.getMonth(),now.getDate());if(!dayDone(ymd(d)))d.setDate(d.getDate()-1);while(dayDone(ymd(d))){n++;d.setDate(d.getDate()-1)}return n}
+function renderRt(){
+ const now=new Date(),k=ymd(now),wk=weekKey(now),v=rt.d[k]||{m:[],s:[]},w=rt.w[wk]||[];
+ $('rtday').textContent=JOURS[now.getDay()].replace(/^./,c=>c.toUpperCase())+' '+now.getDate()+' '+MOIS[now.getMonth()]+'. Coche au fur et à mesure : ça se remet à zéro chaque jour.';
+ const list=(el,bar,part,done)=>{$(el).innerHTML=RT[part].map(([id,l])=>{const on=done.includes(id);return '<li><button type="button" aria-pressed="'+on+'" data-p="'+part+'" data-id="'+id+'"><span class="bx" aria-hidden="true">'+(on?'✓':'')+'</span><span class="tx">'+l+'</span></button></li>'}).join('');$(bar).style.width=Math.round(done.length/RT[part].length*100)+'%'};
+ list('cm','bm','m',v.m);list('cs','bs','s',v.s);list('cw','bw','w',w);
+ const n=streak();$('rtstreak').textContent=n;$('rtstreakl').textContent=(n>1?'jours':'jour')+' de suite, matin et soir';
+ const ci=$('coif');if(document.activeElement!==ci)ci.value=rt.coif||'';ci.max=k;
+ const c=pd(rt.coif);let t='Mets la date pour savoir quand y retourner.';
+ if(c){const nx=new Date(c.getFullYear(),c.getMonth(),c.getDate()+35);const left=Math.round((nx-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+  t=left<=3?(left<0?'Ça fait plus de 5 semaines : prends rendez-vous.':'C\'est le moment de prendre rendez-vous.'):'Prochaine coupe vers le '+nx.getDate()+' '+MOIS[nx.getMonth()]+' (dans '+left+' jours).'}
+ $('coifl').textContent=t;
+}
+document.querySelector('.rtg').onclick=e=>{
+ const b=e.target.closest('[data-p]');if(!b)return;const now=new Date(),part=b.dataset.p,id=b.dataset.id;
+ let arr;if(part==='w'){const wk=weekKey(now);arr=rt.w[wk]=rt.w[wk]||[]}else{const k=ymd(now);rt.d[k]=rt.d[k]||{m:[],s:[]};arr=rt.d[k][part]}
+ const i=arr.indexOf(id);if(i>=0)arr.splice(i,1);else arr.push(id);
+ saveRt();renderRt();
+ const k=ymd(now);if(part!=='w'&&rt.d[k]&&(rt.d[k][part]||[]).length===RT[part].length)toast(part==='m'?'Routine du matin faite. Bonne journée !':'Routine du soir faite. Bonne nuit !');
+};
+$('coif').onchange=()=>{const v=$('coif').value;rt.coif=pd(v)?v:'';saveRt();renderRt()};
+
+renderTop();renderForm();renderAll();renderRt();
 $('store').textContent='Connexion…';
 
 (async()=>{
@@ -789,6 +871,8 @@ $('store').textContent='Connexion…';
    if(snap.empty&&loc.length){mode='db';items=[];loc.forEach(put);try{localStorage.removeItem(LK)}catch(e){}note.textContent='Sauvegardé dans ton compte.';renderAll();return}
   }
   mode='db';items=snap.docs.map(d=>clean(d.data(),d.id)).filter(Boolean);
+  const rd=snap.docs.find(d=>d.id==='routines');if(rd&&!(rd.metadata&&rd.metadata.hasPendingWrites)){rt=cleanRt(rd.data());try{localStorage.setItem(RK,JSON.stringify(rt))}catch(e){}}else if(!rd&&!snap.metadata.fromCache&&(Object.keys(rt.d).length||rt.coif)){saveRt()}
+  renderRt();
   note.textContent='Sauvegardé dans ton compte : tu retrouves tout sur ton téléphone et ton ordi.';
   renderAll();
  },()=>{clearTimeout(timer);mode='local';col=null;note.textContent=local});

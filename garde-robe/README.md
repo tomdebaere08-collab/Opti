@@ -5,6 +5,7 @@ Appli perso pour gérer ses vêtements, chaussures et parfums, et savoir quoi me
 ## Ce qu'elle fait
 
 - **Tenue du jour** : propose une tenue selon l'occasion (tous les jours, boulot, soirée, sport) et la météo, avec des couleurs qui vont ensemble. Le parfum est choisi selon la saison, avec le nombre de pulvérisations conseillé.
+- **Routines** : cases à cocher pour le matin, le soir et le dimanche, série de jours réussis, et rappel du prochain passage chez le coiffeur.
 - **Ajouter une pièce** : par photo (reconnaissance automatique) ou à la main, avec un catalogue de marques, de modèles connus (Air Force 1, Samba, Nuptse…) et d'environ 95 parfums homme.
 - **Mes affaires** : l'inventaire complet, avec des filtres.
 - **Conseiller parfum** : quoi porter selon la saison et le moment, une sélection d'achat, et des conseils pour bien porter et bien acheter un parfum.
