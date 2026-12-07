@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ma garde-robe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE premium and hushed, like a niche perfume house, but still a working tool
+   IDEA a dark perfumery counter: black lacquer, brushed metal, tinted glass windows
+   PICTURE the outfit of the day laid out on black, perfume bottles tinted by olfactive family
+   COLOUR black ground, ivory ink, brushed silver accent, family tints as the only colour
+   TYPE Instrument Serif (italic numerals, titles) + Inter
+   LAYOUT numbered nav, small italic labels above serif titles, flat-lay first, then form/list, advisor, checklist. Phone stacks */
+:root{color-scheme:dark;--bg:#050505;--ink:#f3efe7;--mut:#9c988f;--ind:#000;--paper:#0d0d0d;--card:#0b0b0b;--line:#262626;--red:#e8e2d6;--acc:#c9ccd2;--warn:#ff8f7e;--stroke:rgba(255,255,255,.5)}
+:root[data-theme]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;line-height:1.02;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.lab{display:block;font:italic 400 19px/1.2 'Instrument Serif',Georgia,serif;color:var(--acc);margin-bottom:6px}
+h2{font-size:clamp(32px,4.6vw,46px)}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{min-height:46px;padding:0 22px;border-radius:999px;border:1px solid #3a3a3a;background:transparent;font-weight:500}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:#050505}
+.btn:disabled{opacity:.45;cursor:default}
+.hint{font-size:13px;color:var(--mut);margin:6px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient><pattern id="pat" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#e2b400"/><rect width="4" height="8" fill="#c63a2c"/></pattern></defs></svg>
+
+<style>
+.top{background:radial-gradient(120% 90% at 85% 0%,#1b1b1b 0%,#050505 55%,#000 100%);color:var(--ink);border-bottom:1px solid var(--line)}
+.hd{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:20px}
+.hd h1{font-size:clamp(46px,7vw,76px)}
+.hd p{margin:8px 0 0;color:var(--mut)}
+.nav{display:flex;flex-wrap:wrap;gap:8px}
+.nav{gap:2px 14px}
+.nav a{color:var(--ink);text-decoration:none;font-weight:500;padding:0 4px;min-height:44px;display:inline-flex;align-items:center;border-bottom:1px solid transparent}
+.nav a:hover{border-bottom-color:var(--ink)}
+.nav a i{font:italic 400 18px 'Instrument Serif',Georgia,serif;color:var(--mut);margin-right:6px}
+.panel{background:linear-gradient(180deg,#111 0%,#080808 100%);color:var(--ink);border:1px solid #2a2a2a;border-radius:22px;padding:clamp(16px,2.6vw,30px);position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.panel::before{display:none}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:14px;position:relative}
+.ctl h2{font-size:clamp(28px,3.4vw,36px);margin-right:auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:44px;padding:0 15px;border-radius:999px;border:1px solid #333;background:transparent;font-weight:500;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lay{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"veste haut acc" "chaus bas parfum";position:relative}
+.slot{background:#0a0a0a;border:1px solid #262626;border-radius:16px;padding:10px 12px 12px;text-align:left;display:flex;flex-direction:column;gap:2px;min-height:190px;width:100%}
+button.slot:hover{border-color:var(--red)}
+.slot svg{width:100%;height:110px;display:block;margin-bottom:4px}
+.slot .k{font-size:13px;color:var(--mut);font-weight:600}
+.slot .n{font-weight:600;line-height:1.25}
+.slot .sw{font-size:13px;color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:4px;margin-top:auto;padding-top:4px}
+.slot.empty{border-style:dashed;background:transparent;justify-content:center;color:var(--mut);padding:10px 12px 12px}
+.why{margin:14px 0 0;font-weight:600;position:relative;max-width:70ch}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;position:relative}
+.ex{font-size:13px;color:var(--mut);margin:10px 0 0;position:relative}
+@media(max-width:600px){.lay{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"haut bas" "veste chaus" "acc parfum"}.slot{min-height:170px}.slot svg{height:88px}}
+</style>
+<header class="top band">
+<div class="wrap">
+ <div class="hd">
+  <div><span class="lab">Le vestiaire de Tom</span><h1>Ma garde-robe</h1><p id="count">Tes vêtements, chaussures et parfums, et quoi mettre aujourd'hui.</p></div>
+  <nav class="nav" aria-label="Sections"><a href="#tenue"><i>01</i>Tenue</a><a href="#ajouter"><i>02</i>Ajouter</a><a href="#affaires"><i>03</i>Affaires</a><a href="#parfums"><i>04</i>Parfums</a><a href="#acheter"><i>05</i>À acheter</a></nav>
+ </div>
+ <section class="panel" id="tenue" aria-labelledby="t-tenue">
+  <div class="ctl">
+   <div style="margin-right:auto"><span class="lab">La tenue</span><h2 id="t-tenue" style="margin:0">Tenue du jour</h2></div>
+   <div class="chips" id="occs" role="group" aria-label="Occasion"></div>
+   <div class="chips" id="mets" role="group" aria-label="Météo"></div>
+  </div>
+  <div class="lay" id="lay"></div>
+  <p class="why" id="why"></p>
+  <div class="acts"><button class="btn pri" id="regen" type="button">Autre tenue</button><button class="btn" id="wear" type="button">Je la porte aujourd'hui</button></div>
+  <p class="ex" id="ex"></p>
+ </section>
+</div>
+</header>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(24px,4vw,56px);align-items:start}
+.form{display:grid;gap:16px;margin-top:16px}
+.f .lb,.f label{display:block;font-weight:600;margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+select,input[type=text]{width:100%;min-height:48px;font-size:16px;padding:0 14px;border-radius:12px;border:1px solid #333;background:#0b0b0b}
+select option{background:#111}
+.cols{display:flex;flex-wrap:wrap;gap:8px}
+.cols button{width:44px;height:44px;border-radius:50%;border:2px solid var(--stroke);padding:0}
+.cols button[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--red)}
+.frow{display:flex;flex-wrap:wrap;gap:10px}
+.err{color:var(--warn);font-weight:600;margin:0;min-height:0}
+.snap{background:#0e0e0e;border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:12px}
+.snaprow{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.snaprow .hint{margin:0;flex:1 1 200px}
+.snapb{border-color:var(--ink);color:var(--ink)}
+.prev{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:start}
+.prev[hidden]{display:none}
+.prev img{width:96px;height:96px;object-fit:cover;border-radius:10px;background:var(--line)}
+.pinfo p{margin:0 0 8px;font-weight:600}
+.pickb{width:100%;min-height:48px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 14px;border-radius:12px;border:1px solid #333;background:#0b0b0b;text-align:left;font-size:16px}
+.pickb .chev{color:var(--ink);font-weight:500;font-size:14px;flex:none;text-decoration:underline;text-underline-offset:4px}
+.pickb .ph{color:var(--mut)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.ov[hidden]{display:none}
+.sheet{background:#0c0c0c;border:1px solid #2a2a2a;color:var(--ink);width:min(580px,100%);height:min(86vh,720px);border-radius:18px 18px 0 0;display:flex;flex-direction:column;padding:16px 16px max(16px,env(safe-area-inset-bottom))}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.sh h3{margin:0;font:400 28px/1.1 'Instrument Serif',Georgia,serif}
+.pkl{list-style:none;margin:10px 0 0;padding:0;overflow:auto;flex:1;overscroll-behavior:contain}
+.pkl button{width:100%;text-align:left;min-height:54px;padding:8px 6px;border:0;border-bottom:1px solid var(--line);background:none;display:block;line-height:1.3}
+.pkl button:hover{background:var(--paper)}
+.pkl b{font-weight:600}
+.pkl small{display:block;font-size:13px;color:var(--mut)}
+.pkf{margin-top:10px}
+.pkf .chip{min-height:40px;font-size:14px}
+#pkn{margin:8px 0 0}
+.bdg{display:inline-block;font-size:12px;font-weight:600;line-height:1;padding:4px 8px;border-radius:99px;margin-left:8px;vertical-align:2px;background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.bdg.alt{color:var(--acc);border-color:#555}
+.trend{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;max-width:780px}
+.trend h3{margin:0 0 6px;font:400 26px/1.1 'Instrument Serif',Georgia,serif}
+.trend p{margin:0 0 6px}
+.pkl .grp{font:italic 400 18px 'Instrument Serif',Georgia,serif;color:var(--acc);padding:14px 6px 4px}
+@media(min-width:700px){.ov{align-items:center}.sheet{border-radius:18px}}
+.ph-img{display:block;width:100%;object-fit:cover;border-radius:10px;background:var(--line)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="band"><div class="wrap two">
+<section id="ajouter" aria-labelledby="t-add">
+ <span class="lab">La collection</span><h2 id="t-add">Ajouter une pièce</h2>
+ <form class="form" id="form" novalidate>
+  <div class="snap">
+   <input type="file" id="fphoto" accept="image/*" hidden>
+   <div class="snaprow"><button type="button" class="btn snapb" id="bphoto">Prendre en photo</button><p class="hint" id="phint">Claude reconnaît le type, la couleur, la marque si le logo se voit, et les parfums connus.</p></div>
+   <div class="prev" id="prev" hidden><img id="pimg" alt="Photo de la pièce"><div class="pinfo"><p id="pstat" aria-live="polite"></p><div class="frow"><button type="button" class="btn" id="pstop" hidden>Arrêter</button><button type="button" class="btn" id="pretry" hidden>Réessayer</button><button type="button" class="btn" id="pdel">Retirer la photo</button></div></div></div>
+  </div>
+  <div class="f"><span class="lb">Catégorie</span><div class="seg" id="fcat" role="group" aria-label="Catégorie"></div></div>
+  <div class="f" id="wtype"><label for="ftype">Type</label><select id="ftype"></select></div>
+  <div class="f"><span class="lb" id="lbrand">Marque ou modèle</span><button type="button" class="pickb" id="bbrand" aria-labelledby="lbrand vbrand"><span id="vbrand"></span><span class="chev" aria-hidden="true">Choisir</span></button></div>
+  <div class="f" id="wcol"><span class="lb">Couleur <span id="colname" style="color:var(--mut);font-weight:400"></span></span><div class="cols" id="fcol" role="group" aria-label="Couleur"></div></div>
+  <div class="f" id="wname"><label for="fname">Détail (facultatif)</label><input type="text" id="fname" maxlength="60" autocomplete="off" placeholder="Ex. Air Force 1, col rond, logo brodé"></div>
+  <div class="f" id="wocc"><span class="lb">Je le mets pour</span><div class="seg" id="focc" role="group" aria-label="Occasions"></div><p class="hint">Rien de coché : ça va pour tout.</p></div>
+  <div class="f" id="wmom" hidden><span class="lb">Plutôt</span><div class="seg" id="fmom" role="group" aria-label="Moment"></div></div>
+  <div class="f"><span class="lb">État</span><div class="seg" id="fet" role="group" aria-label="État"></div></div>
+  <p class="err" id="ferr" role="alert"></p>
+  <div class="frow"><button class="btn pri" type="submit" id="fsub">Ajouter</button><button class="btn" type="button" id="fcancel" hidden>Annuler</button></div>
+ </form>
+</section>
+
+<style>
+.flt{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 12px}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.it{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.it svg{width:52px;height:52px;display:block}
+.it .n{font-weight:600;line-height:1.3}
+.it .m{font-size:13px;color:var(--mut)}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--warn);margin-left:8px}
+.ib{display:flex;gap:6px;flex-wrap:wrap}
+.ib button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #333;background:transparent;font-size:14px;font-weight:500}
+.ib .del[data-armed]{background:var(--warn);color:#050505;border-color:var(--warn)}
+.empty{color:var(--mut);padding:18px 0}
+@media(max-width:600px){.it{grid-template-columns:44px minmax(0,1fr)}.it svg{width:44px;height:44px}.ib{grid-column:2}}
+</style>
+<section id="affaires" aria-labelledby="t-list">
+ <span class="lab">L'inventaire</span><h2 id="t-list">Mes affaires</h2>
+ <div class="flt" id="flt" role="group" aria-label="Filtrer"></div>
+ <ul class="list" id="list"></ul>
+ <p class="hint" id="store">Connexion…</p>
+</section>
+</div></main>
+
+<style>
+.buy{background:#080808}
+.bh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:18px}
+.bh p{font-size:15px}
+.meter{height:4px;border-radius:99px;background:var(--line);overflow:hidden;width:min(320px,100%)}
+.meter i{display:block;height:100%;background:var(--red);transition:width .4s}
+.ess{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:10px}
+.ess li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.ess .ck{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:14px}
+.ess li.ok .ck{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.ess li.ok .t{color:var(--mut);text-decoration:line-through}
+.ess .t{font-weight:600;line-height:1.3}
+.ess .s{font-size:13px;color:var(--mut)}
+.rep{margin-top:20px;max-width:70ch}
+.rep h3{margin:0 0 6px;font:400 24px/1.1 'Instrument Serif',Georgia,serif}
+.rep p{margin:0}
+.toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:9;font-weight:600}
+.toast[hidden]{display:none}
+.toast button{min-height:40px;border:0;border-radius:999px;padding:0 14px;background:#050505;color:var(--ink);font-weight:600}
+</style>
+<style>
+.pf{background:#000;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pfh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 28px;margin-bottom:22px}
+.now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card h3{margin:0 0 8px;font:400 28px/1.1 'Instrument Serif',Georgia,serif;letter-spacing:-.01em}
+.card p{margin:0 0 8px}
+.fams{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.fam{display:inline-flex;align-items:center;gap:7px;font-size:14px;padding:5px 11px;border-radius:99px;border:1px solid var(--line)}
+.fam i{width:10px;height:10px;border-radius:50%;flex:none}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:15px;margin-top:6px}
+.kv dt{color:var(--mut)}
+.kv dd{margin:0}
+.wear{display:grid;gap:14px;margin-top:10px}
+.wear>div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center}
+.wear svg{width:52px;height:68px}
+.wear b{font-weight:600}
+.wear small{display:block;color:var(--mut);font-size:14px}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:12px;margin-top:16px}
+@media(max-width:600px){.picks{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pick{padding:14px}.pick .n{font-size:21px}.pick .why{font-size:14px}}
+.pick{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:4px}
+.pick svg{width:60px;height:78px;margin-bottom:8px}
+.pick .w{font-size:13px;color:var(--acc)}
+.pick .b{font-size:14px;color:var(--mut)}
+.pick .n{font:400 24px/1.1 'Instrument Serif',Georgia,serif}
+.pick .why{font-size:15px;margin:6px 0 10px}
+.pick button{margin-top:auto;align-self:flex-start;min-height:44px;background:none;border:0;padding:0;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.pick button:disabled{text-decoration:none;color:var(--mut);cursor:default}
+.tips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
+.tips ul{margin:6px 0 0;padding-left:18px}
+.tips li{margin-bottom:8px}
+@media(max-width:760px){.now,.tips{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band pf" id="parfums" aria-labelledby="t-pf"><div class="wrap">
+ <div class="pfh"><div><span class="lab">Le conseiller</span><h2 id="t-pf">Ton parfum du moment</h2></div><div class="chips" id="seas" role="group" aria-label="Saison"></div></div>
+ <div class="now"><div class="card" id="season"></div><div class="card" id="mine"></div></div>
+ <span class="lab">La sélection</span><h2>Mes conseils d'achat pour toi</h2>
+ <p class="hint" id="pickl" style="font-size:15px"></p>
+ <div class="picks" id="picks"></div>
+ <div class="tips">
+  <div class="card"><h3>Bien le porter</h3><ul>
+   <li><b>Eau de toilette</b> : légère, pour la journée. <b>Eau de parfum</b> : plus intense, elle tient plus longtemps. <b>Parfum ou Elixir</b> : très intense, pour le soir.</li>
+   <li>2 à 3 pulvérisations sur les côtés du cou, la nuque et le torse. Ne frotte pas tes poignets, ça casse le parfum.</li>
+   <li>Au boulot, 1 à 2 pulvérisations : on doit te sentir de près, pas à 3 mètres.</li>
+   <li>Juste après la douche, sur une peau propre et hydratée : il tient mieux.</li>
+   <li>Range-le dans ta chambre, loin de la lumière et de la chaleur de la salle de bain.</li>
+  </ul></div>
+  <div class="card"><h3>Bien l'acheter</h3><ul>
+   <li>Teste-le sur ta peau, pas seulement sur une languette, et attends 2 à 3 heures avant de décider : l'odeur change.</li>
+   <li>Demande des échantillons et porte-le une journée entière.</li>
+   <li>Commence par un seul parfum : celui de tous les jours.</li>
+   <li>Compare les prix, ils changent beaucoup d'un site à l'autre.</li>
+   <li>Achète pendant les soldes (janvier, juillet), le Black Friday, ou en coffret à Noël.</li>
+   <li>Uniquement chez des vendeurs connus (Sephora, Nocibé, Marionnaud, Notino) : beaucoup de contrefaçons sur les sites de revente.</li>
+  </ul></div>
+ </div>
+</div></section>
+
+<section class="band buy" id="acheter" aria-labelledby="t-buy"><div class="wrap">
+ <div class="bh"><div><span class="lab">Les basiques</span><h2 id="t-buy">Ce qui te manque</h2><p class="hint" id="buyl"></p></div><div class="meter" aria-hidden="true"><i id="bar" style="width:0"></i></div></div>
+ <ul class="ess" id="ess"></ul>
+ <div class="rep" id="rep"></div>
+ <div class="trend"><h3>Tendances de l'hiver 2026</h3>
+  <p><b>Vêtements :</b> manteaux longs et amples, brun chocolat, bordeaux et vert sapin, carreaux, style utilitaire avec poches et superpositions, grosse maille.</p>
+  <p><b>Baskets :</b> modèles bas et rétro (Adidas Samba, Onitsuka Tiger Mexico 66, Puma Speedcat), running rétro (New Balance 530). La Air Force 1 reste une valeur sûre.</p>
+  <p><b>Parfums les plus vendus :</b> Sauvage de Dior en tête, puis Bleu de Chanel, Stronger With You d'Armani, Y et MYSLF d'Yves Saint Laurent, Le Male de Jean Paul Gaultier.</p>
+  <p class="hint">Relevé en décembre 2026 sur Sephora, Notino, Tendance Parfums, Lacoste, Numéro et ParisSelectBook.</p>
+ </div>
+</div></section>
+<div class="ov" id="ov" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pkt"><div class="sh"><h3 id="pkt">Choisir</h3><button type="button" class="btn" id="pkx">Fermer</button></div><input type="text" id="pkq" placeholder="Rechercher une marque, un modèle…" autocomplete="off" aria-label="Rechercher"><div class="chips pkf" id="pkf" role="group" aria-label="Filtrer"></div><p class="hint" id="pkn"></p><ul class="pkl" id="pkl"></ul></div></div>
+<div class="toast" id="toast" role="status" hidden><span id="tmsg"></span><button id="tundo" type="button" hidden>Annuler</button></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const CATS=[['haut','Hauts'],['bas','Bas'],['veste','Vestes'],['chaussures','Chaussures'],['accessoire','Accessoires'],['parfum','Parfums']];
+const CAT1={haut:'Haut',bas:'Bas',veste:'Veste',chaussures:'Chaussures',accessoire:'Accessoire',parfum:'Parfum'};
+const TYPES={haut:['T-shirt','Polo','Chemise','Pull','Sweat','Sweat à capuche'],bas:['Jean','Chino','Pantalon','Jogging','Short'],veste:['Manteau','Doudoune','Veste','Surchemise','Coupe-vent'],chaussures:['Baskets','Chaussures de sport','Chaussures de ville','Bottines'],accessoire:['Ceinture','Montre','Casquette','Bonnet','Écharpe','Sac'],parfum:['Parfum']};
+const SHAPE={'T-shirt':'tee','Polo':'tee','Chemise':'shirt','Pull':'sweater','Sweat':'sweater','Sweat à capuche':'hoodie','Jean':'pants','Chino':'pants','Pantalon':'pants','Jogging':'pants','Short':'shorts','Manteau':'coat','Doudoune':'coat','Veste':'jacket','Surchemise':'jacket','Coupe-vent':'jacket','Baskets':'sneaker','Chaussures de sport':'sneaker','Chaussures de ville':'shoe','Bottines':'shoe','Ceinture':'belt','Montre':'watch','Casquette':'cap','Bonnet':'beanie','Écharpe':'scarf','Sac':'bag','Parfum':'bottle'};
+const COLORS=[['noir','Noir','#1c1c1e',1],['blanc','Blanc','#f7f7f4',1],['gris','Gris','#9b9da3',1],['marine','Bleu marine','#1f2b4a',1],['jean','Bleu jean','#46638f',1],['bleuclair','Bleu clair','#a9c6e4',1],['beige','Beige','#d9c4a1',1],['kaki','Kaki','#6c6a3e',1],['marron','Marron','#6e4a2f',1],['bordeaux','Bordeaux','#6e1f2e',0],['vert','Vert','#2f6e50',0],['rouge','Rouge','#c63a2c',0],['jaune','Jaune','#e2b400',0],['rose','Rose','#e9a5b7',0],['motif','Motif ou imprimé','',0]];
+const COL=Object.fromEntries(COLORS.map(c=>[c[0],{l:c[1],h:c[2],n:!!c[3]}]));
+const OCC=[['quotidien','Tous les jours'],['boulot','Boulot'],['soiree','Soirée'],['sport','Sport']];
+const OCC2={quotidien:'tous les jours',boulot:'le boulot',soiree:'les soirées',sport:'le sport'};
+const MET=[['froid','Froid'],['doux','Doux'],['chaud','Chaud']];
+const MOM=[['jour','Jour'],['soir','Soir'],['both','Les deux']];
+const MOML={jour:'Plutôt de jour',soir:'Plutôt le soir',both:'Jour et soir'};
+const ET=[['ok','Nickel'],['use','Usé'],['taille','Pas à ma taille']];
+const ETL={use:'Usé',taille:'Pas à ma taille'};
+const BRANDS=['Adidas','Apple','Armani Exchange','Asics','Balenciaga','Bershka','Bonobo','Burberry','C&A','Calvin Klein','Canada Goose','Carhartt WIP','Casio','Celio','Champion','Clarks','Columbia','Converse','Decathlon','Diesel','Dior','Dr. Martens','Eastpak','Emporio Armani','Faguo','Fila','Fossil','Fred Perry','G-Star Raw','Gant','Givenchy','Gucci','Guess','H&M','Herschel','Hugo Boss','Jack & Jones','Jordan','Jules','Kaporal','Kappa','Kiabi','Lacoste','Le Coq Sportif','Le Slip Français','Levi\'s','Louis Vuitton','Mango','Moncler','Napapijri','New Balance','Onitsuka Tiger','On','COS','New Era','Nike','Off-White','Palm Angels','Pepe Jeans','Prada','Primark','Puma','Pull&Bear','Ralph Lauren','Reebok','Saint Laurent','Salomon','Seiko','Springfield','Stone Island','Stüssy','Superdry','Supreme','Swatch','Teddy Smith','The North Face','Timberland','Tissot','Tommy Hilfiger','Under Armour','Uniqlo','Vans','Veja','Versace','Zara'];
+const MODELS=[
+ ['Nike','Air Force 1','chaussures','Baskets','','top'],['Nike','Air Max 90','chaussures','Baskets','',''],['Nike','Air Max Plus (TN)','chaussures','Baskets','environ 180 €','top'],['Nike','Air Max 95','chaussures','Baskets','',''],['Nike','Dunk Low','chaussures','Baskets','',''],['Nike','Pegasus','chaussures','Chaussures de sport','',''],['Jordan','Air Jordan 1','chaussures','Baskets','',''],['Jordan','Air Jordan 4','chaussures','Baskets','',''],
+ ['Adidas','Samba','chaussures','Baskets','','tend'],['Adidas','Gazelle','chaussures','Baskets','',''],['Adidas','Stan Smith','chaussures','Baskets','',''],['Adidas','Superstar','chaussures','Baskets','',''],['Adidas','Campus 00s','chaussures','Baskets','',''],['Adidas','BW Army','chaussures','Baskets','environ 150 €','new'],
+ ['New Balance','550','chaussures','Baskets','',''],['New Balance','530','chaussures','Baskets','','tend'],['New Balance','9060','chaussures','Baskets','',''],['New Balance','2002R','chaussures','Baskets','',''],['Asics','Gel-Kayano 14','chaussures','Baskets','',''],['Asics','Gel-1130','chaussures','Baskets','',''],
+ ['Onitsuka Tiger','Mexico 66','chaussures','Baskets','','tend'],['Puma','Speedcat','chaussures','Baskets','','tend'],['Puma','Suede','chaussures','Baskets','',''],['Lacoste','Slam Break','chaussures','Baskets','120 à 130 €','new'],['On','Cloudtilt','chaussures','Baskets','','tend'],
+ ['Converse','Chuck Taylor All Star','chaussures','Baskets','',''],['Converse','Chuck 70','chaussures','Baskets','',''],['Vans','Old Skool','chaussures','Baskets','',''],['Veja','V-10','chaussures','Baskets','',''],['Salomon','XT-6','chaussures','Baskets','environ 200 €','tend'],
+ ['Timberland','6-Inch Premium','chaussures','Bottines','',''],['Dr. Martens','1460','chaussures','Bottines','',''],['Clarks','Desert Boot','chaussures','Bottines','',''],
+ ['Nike','Tech Fleece (sweat à capuche)','haut','Sweat à capuche','',''],['Nike','Tech Fleece (jogging)','bas','Jogging','',''],['Nike','Sportswear Club (sweat)','haut','Sweat','',''],['Carhartt WIP','Chase (sweat)','haut','Sweat','',''],['Stone Island','Sweat à badge','haut','Sweat','',''],
+ ['Ralph Lauren','Polo classique','haut','Polo','',''],['Ralph Lauren','Chemise Oxford','haut','Chemise','',''],['Lacoste','Polo L.12.12','haut','Polo','',''],['Fred Perry','Polo M12','haut','Polo','',''],['Uniqlo','T-shirt AIRism','haut','T-shirt','',''],
+ ['Levi\'s','501','bas','Jean','',''],['Levi\'s','511 Slim','bas','Jean','',''],['Adidas','Tiro (jogging)','bas','Jogging','',''],
+ ['The North Face','Nuptse','veste','Doudoune','',''],['Moncler','Maya','veste','Doudoune','',''],['Uniqlo','Ultra Light Down','veste','Doudoune','',''],['Canada Goose','Parka Expedition','veste','Manteau','',''],['Carhartt WIP','Detroit Jacket','veste','Veste','',''],['Adidas','Firebird (veste de survêtement)','veste','Veste','',''],['Napapijri','Rainforest','veste','Coupe-vent','',''],
+ ['New Era','9FORTY','accessoire','Casquette','',''],['Casio','F-91W','accessoire','Montre','',''],['Casio','G-Shock','accessoire','Montre','',''],['Seiko','Seiko 5','accessoire','Montre','',''],['Apple','Apple Watch','accessoire','Montre','','']
+];
+/* [marque, nom, famille, moment, prix du plus petit flacon (€ <60, €€ 60-100, €€€ >100), notes, top|new] relevés Sephora.fr, Notino, Tendance Parfums, T3 (déc. 2026) */
+const PERF=[
+ ['Dior','Sauvage Eau de Toilette','Frais','both','€€','épicé, boisé, ambré','top'],['Dior','Sauvage Eau de Parfum','Épicé','both','€€','épices, absolu de vanille','top'],['Dior','Sauvage Parfum','Boisé','both','€€€','santal, fève tonka','top'],['Dior','Sauvage Elixir','Épicé','soir','€€€','agrumes, épices, bois','top'],
+ ['Dior','Dior Homme','Boisé','both','','',''],['Dior','Dior Homme Intense','Boisé','soir','€€','iris, bois, ambre, vanille','top'],['Dior','Dior Homme Parfum','Boisé','soir','€€€','iris très concentré','new'],['Dior','Fahrenheit','Cuir','soir','','',''],
+ ['Chanel','Bleu de Chanel','Boisé','both','€€','','top'],['Chanel','Allure Homme','Boisé','both','€€€','','top'],['Chanel','Allure Homme Sport','Frais','jour','','',''],['Chanel','Allure Homme Sport Superleggera','Frais','jour','€€€','',''],
+ ['Yves Saint Laurent','Y Eau de Parfum','Aromatique','both','€€€','fougère aromatique','top'],['Yves Saint Laurent','Y Parfum','Ambré','soir','€€€','fougère ambrée',''],['Yves Saint Laurent','La Nuit de L\'Homme','Épicé','soir','','',''],['Yves Saint Laurent','La Nuit de L\'Homme Le Parfum','Épicé','soir','€€€','ambré épicé','top'],
+ ['Yves Saint Laurent','MYSLF Eau de Parfum','Boisé','both','€€','boisé floral','top'],['Yves Saint Laurent','MYSLF Le Parfum','Boisé','soir','€€€','boisé floral ambré','top'],['Yves Saint Laurent','MYSLF L\'Absolu','Boisé','soir','€€€','boisé floral épicé',''],['Yves Saint Laurent','MYSLF Intense','Boisé','both','€€','boisé musqué','new'],
+ ['Rabanne','1 Million','Ambré','soir','','',''],['Rabanne','Invictus','Frais','jour','','',''],['Rabanne','Invictus Elixir','Ambré','soir','','accord minéral salé, cyprès, vanille','new'],['Rabanne','Phantom','Aromatique','both','','',''],
+ ['Jean Paul Gaultier','Le Male','Ambré','soir','€','menthe, lavande, vanille','top'],['Jean Paul Gaultier','Le Male Le Parfum','Ambré','soir','€€','cardamome, lavande, iris','top'],['Jean Paul Gaultier','Le Male Elixir','Ambré','soir','','',''],['Jean Paul Gaultier','Le Beau','Frais','jour','','',''],
+ ['Jean Paul Gaultier','Scandal pour Homme','Ambré','soir','','',''],['Jean Paul Gaultier','Scandal pour Homme Absolu','Ambré','soir','€€','','top'],['Jean Paul Gaultier','Scandal pour Homme Elixir','Ambré','soir','€€€','',''],['Jean Paul Gaultier','Scandal pour Homme Le Parfum','Boisé','soir','','géranium, fève tonka, santal',''],
+ ['Giorgio Armani','Acqua di Giò','Frais','jour','','',''],['Giorgio Armani','Acqua di Giò Profondo','Frais','jour','','',''],['Giorgio Armani','Armani Code','Ambré','soir','','',''],
+ ['Emporio Armani','Stronger With You','Ambré','soir','','',''],['Emporio Armani','Stronger With You Intensely','Ambré','soir','€€','ambré boisé','top'],['Emporio Armani','Stronger With You Absolutely','Ambré','soir','','','top'],
+ ['Azzaro','The Most Wanted Parfum','Ambré','soir','€','','top'],['Azzaro','Forever Wanted Absolu','Ambré','soir','€€€','fougère ambrée','top'],['Azzaro','Wanted','Épicé','both','','',''],['Azzaro','Chrome','Frais','jour','','',''],
+ ['Hugo Boss','Boss Bottled','Boisé','both','','',''],['Hugo Boss','Boss Bottled Striking Lavender','Aromatique','both','€€','lavande',''],['Hugo Boss','Hugo Man','Frais','jour','','',''],
+ ['Versace','Eros','Aromatique','soir','','',''],['Versace','Eros Flame','Épicé','soir','','',''],['Versace','Dylan Blue','Frais','jour','','',''],
+ ['Prada','Paradigme','Boisé','both','€€','boisé ambré','top'],['Prada','Paradigme Le Parfum','Boisé','soir','€€€','boisé ambré, longue tenue',''],['Prada','Luna Rossa Carbon','Aromatique','both','','',''],['Prada','Luna Rossa Ocean','Frais','jour','','',''],['Prada','Luna Rossa Black','Ambré','soir','','',''],['Prada','Prada L\'Homme','Boisé','both','','',''],
+ ['Valentino','Born in Roma Uomo','Boisé','soir','','',''],['Carolina Herrera','Bad Boy','Ambré','soir','','',''],['Carolina Herrera','212 VIP Men','Ambré','soir','','',''],['Givenchy','Gentleman','Boisé','soir','€€','','top'],['Gucci','Guilty pour Homme Parfum','Aromatique','both','€€','lavandin, ciste, patchouli',''],
+ ['Hermès','Terre d\'Hermès','Boisé','both','€€','','top'],['Hermès','H24','Frais','jour','','',''],['Mugler','A*Men','Ambré','soir','','',''],
+ ['Lacoste','L.12.12 Blanc','Frais','jour','','',''],['Lacoste','L.12.12 Bleu','Aromatique','jour','','yuzu, gingembre, lavande, géranium, cèdre, vétiver','new'],
+ ['Montblanc','Explorer','Boisé','both','','',''],['Montblanc','Legend','Frais','jour','','',''],['Montblanc','Legend Elixir','Boisé','soir','','oud, patchouli, santal','new'],
+ ['Diesel','Only The Brave','Boisé','both','€','','top'],['Calvin Klein','CK One','Frais','jour','€','','top'],['Calvin Klein','CK One Night Essence','Boisé','soir','','iris, cardamome, thé, daim, patchouli','new'],
+ ['Kenzo','Kenzo Homme','Frais','jour','','',''],['Kenzo','Kenzo Homme Indigo','Frais','jour','','accord marin, iris, cuir','new'],['Caron','Pour un Homme de Caron','Aromatique','both','€€','',''],['Cartier','Déclaration','Épicé','both','','',''],
+ ['Tom Ford','Ombré Leather','Cuir','soir','€€€','','top'],['Tom Ford','Oud Wood','Boisé','soir','','',''],['Tom Ford','Grey Vetiver','Boisé','both','€€€','vétiver',''],['Creed','Aventus','Frais','both','€€€','',''],
+ ['Maison Margiela','Replica Jazz Club','Ambré','soir','','',''],['Maison Margiela','Replica By the Fireplace','Boisé','soir','','',''],['Guerlain','L\'Homme Idéal','Ambré','both','','',''],
+ ['Bvlgari','Man in Black','Épicé','soir','','',''],['Bvlgari','Aqva pour Homme','Frais','jour','','',''],['Dolce&Gabbana','Light Blue pour Homme','Frais','jour','','',''],['Dolce&Gabbana','The One for Men','Ambré','soir','','',''],['Dolce&Gabbana','K by Dolce&Gabbana','Boisé','both','','',''],
+ ['Burberry','Hero','Boisé','both','','',''],['Viktor&Rolf','Spicebomb','Épicé','soir','','',''],['Issey Miyake','L\'Eau d\'Issey pour Homme','Frais','jour','','',''],['Ralph Lauren','Polo Blue','Frais','jour','','','']
+];
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+BRANDS.sort((a,b)=>a.localeCompare(b,'fr'));
+const P={
+tee:'<path d="M31 18 42 12Q50 21 58 12L69 18 86 34 75 45 68 39V88H32V39L25 45 14 34Z"/>',
+shirt:'<path d="M32 14 44 10 50 19 56 10 68 14 84 30 88 72 78 74 70 42V90H30V42L22 74 12 72 16 30Z"/><path d="M50 19V90M44 10 50 24 56 10" fill="none"/>',
+sweater:'<path d="M32 16 42 12Q50 19 58 12L68 16 84 30 90 76 78 78 70 44V88H30V44L22 78 10 76 16 30Z"/><path d="M30 82H70" fill="none"/>',
+hoodie:'<path d="M32 18 40 14Q50 26 60 14L68 18 84 32 90 78 78 80 70 46V90H30V46L22 80 10 78 16 32Z"/><path d="M38 17Q38 3 50 3Q62 3 62 17Q50 27 38 17Z"/><path d="M38 66H62V80H38Z" fill="none"/>',
+pants:'<path d="M28 10H72L77 92H58L50 38 42 92H23Z"/><path d="M28 18H72" fill="none"/>',
+shorts:'<path d="M25 26H75L81 70 57 73 50 46 43 73 19 70Z"/><path d="M25 34H75" fill="none"/>',
+coat:'<path d="M32 10 44 6 50 20 56 6 68 10 84 24 90 82 78 84 72 44V95H28V44L22 84 10 82 16 24Z"/><path d="M50 20V95" fill="none"/><circle cx="56" cy="40" r="2"/><circle cx="56" cy="56" r="2"/><circle cx="56" cy="72" r="2"/>',
+jacket:'<path d="M32 14 44 10 50 22 56 10 68 14 84 28 90 74 78 76 72 42V84H28V42L22 76 10 74 16 28Z"/><path d="M50 22V84" fill="none"/>',
+sneaker:'<path d="M8 64Q10 44 24 42L42 40Q52 54 68 55L84 58Q93 62 92 72V76H8Z"/><path d="M8 70H92M30 46 34 52M38 44 42 50" fill="none"/>',
+shoe:'<path d="M8 62Q9 46 22 46H38Q50 60 72 61Q91 63 92 72V76H8Z"/><path d="M8 71H92" fill="none"/>',
+belt:'<path d="M4 43H96V57H4Z"/><path d="M60 39H76V61H60Z" fill="none" stroke-width="3"/>',
+watch:'<path d="M41 6H59V94H41Z"/><circle cx="50" cy="50" r="19"/><path d="M50 50V40M50 50 57 54" fill="none"/>',
+cap:'<path d="M18 62Q19 26 50 24Q81 26 82 62Z"/><path d="M60 60 96 63Q92 72 60 69Z"/><circle cx="50" cy="24" r="3"/>',
+beanie:'<path d="M22 66Q22 26 50 24Q78 26 78 66Z"/><path d="M19 60H81V78H19Z"/><circle cx="50" cy="18" r="8"/>',
+scarf:'<path d="M26 12H74V30H62V92H46V30H26Z"/><path d="M46 84H62M46 88H62" fill="none"/>',
+bag:'<path d="M18 38H82V88H18Z"/><path d="M36 38Q36 16 50 16Q64 16 64 38" fill="none" stroke-width="4"/>',
+bottle:'<path d="M41 10H59V24H41Z"/><path d="M45 24H55V32H45Z"/><path d="M26 32H74Q80 32 80 40V84Q80 92 72 92H28Q20 92 20 84V40Q20 32 26 32Z"/><path d="M32 52H68V72H32Z" fill="none"/>'
+};
+const SLOTS=[['veste','Veste','veste'],['haut','Haut','haut'],['accessoire','Accessoire','acc'],['chaussures','Chaussures','chaus'],['bas','Bas','bas'],['parfum','Parfum','parfum']];
+const S=(id,cat,type,color,occ,x)=>Object.assign({id:'ex'+id,cat,type,color,brand:'',name:'',photo:'',occ,mom:'both',et:'ok',worn:'',t:0},x||{});
+const SAMPLE=[S(1,'haut','T-shirt','blanc',[]),S(2,'haut','T-shirt','noir',[]),S(3,'haut','Pull','gris',[]),S(4,'haut','Chemise','bleuclair',['boulot','soiree']),S(5,'bas','Jean','jean',[]),S(6,'bas','Chino','beige',[]),S(7,'bas','Jogging','gris',['sport']),S(8,'veste','Doudoune','noir',[]),S(9,'veste','Surchemise','kaki',[]),S(10,'chaussures','Baskets','blanc',[]),S(11,'chaussures','Chaussures de sport','noir',['sport']),S(12,'accessoire','Ceinture','marron',[]),S(13,'accessoire','Montre','noir',[]),S(14,'parfum','Parfum','blanc',[],{name:'Parfum frais',mom:'jour'}),S(15,'parfum','Parfum','blanc',[],{name:'Parfum boisé',mom:'soir'})];
+const ESS=[
+ ['3 t-shirts unis neutres','La base de toutes tes tenues',i=>i.type==='T-shirt'&&nn(i),3],
+ ['Un jean coupe droite','Bleu brut ou noir, à ta taille',i=>i.type==='Jean',1],
+ ['Des baskets blanches','À garder toujours propres',i=>i.type==='Baskets'&&i.color==='blanc',1],
+ ['Un pull ou un sweat uni','Col rond, couleur neutre',i=>(i.type==='Pull'||i.type==='Sweat')&&nn(i),1],
+ ['Un manteau ou une doudoune','Sobre, noir ou bleu marine',i=>i.type==='Manteau'||i.type==='Doudoune',1],
+ ['Un chino','Beige ou bleu marine',i=>i.type==='Chino',1],
+ ['Une chemise unie','Blanche ou bleu clair, pour les occasions',i=>i.type==='Chemise'&&(i.color==='blanc'||i.color==='bleuclair'),1],
+ ['Une ceinture','De la couleur de tes chaussures',i=>i.type==='Ceinture',1],
+ ['Un parfum','Une ou deux pulvérisations suffisent',i=>i.cat==='parfum',1]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const nn=i=>COL[i.color]?COL[i.color].n:true;
+const joinFr=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' et '+a[a.length-1];
+const newId=()=>'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const LK='garderobe-v1';
+const now=new Date(),mo=now.getMonth(),dw=now.getDay();
+let today=ymd(now);
+let occ=(dw===0||dw===6)?'quotidien':'boulot';
+let met=[10,11,0,1,2].includes(mo)?'froid':[5,6,7].includes(mo)?'chaud':'doux';
+let items=[],mode='local',col=null,fl='all',edit=null,outfit={},lastDel=null;
+const blank=c=>({cat:c||'haut',type:TYPES[c||'haut'][0],color:'noir',brand:'',name:'',photo:'',occ:[],mom:'both',et:'ok'});
+let form=blank();
+const okId=s=>typeof s==='string'&&/^[A-Za-z0-9_.:-]{1,200}$/.test(s)?s:'';
+const str=(s,n)=>typeof s==='string'?s.trim().slice(0,n):'';
+
+function clean(o,id){
+ if(!o||typeof o!=='object'||!TYPES[o.cat])return null;
+ return {id:String(id||o.id||newId()),cat:o.cat,type:TYPES[o.cat].includes(o.type)?o.type:TYPES[o.cat][0],color:COL[o.color]?o.color:'gris',brand:str(o.brand,40),name:str(o.name,60),photo:okId(o.photo),occ:Array.isArray(o.occ)?o.occ.filter(k=>OCC2[k]):[],mom:MOML[o.mom]?o.mom:'both',et:(o.et==='use'||o.et==='taille')?o.et:'ok',worn:typeof o.worn==='string'?o.worn.slice(0,10):'',t:+o.t||0};
+}
+function loadLocal(){try{const v=JSON.parse(localStorage.getItem(LK)||'[]');return Array.isArray(v)?v.map(o=>clean(o)).filter(Boolean):[]}catch(e){return[]}}
+function saveLocal(){try{localStorage.setItem(LK,JSON.stringify(items))}catch(e){}}
+items=loadLocal();
+
+const chains={};
+function write(id,fn){chains[id]=(chains[id]||Promise.resolve()).then(fn).catch(fail)}
+function put(it){
+ const k=items.findIndex(x=>x.id===it.id);if(k>=0)items[k]=it;else items.push(it);
+ if(mode==='db'&&col){const body=Object.assign({},it);delete body.id;write(it.id,()=>col.doc(it.id).set(body))}else saveLocal();
+}
+function remove(id){
+ items=items.filter(x=>x.id!==id);
+ if(mode==='db'&&col)write(id,()=>col.doc(id).delete());else saveLocal();
+}
+function fail(e){toast(e&&e.code==='quota_exceeded'?'Garde-robe pleine : supprime des pièces pour en ajouter.':'Pas pu enregistrer. Vérifie ta connexion et réessaie.')}
+
+const title=i=>i.cat==='parfum'?([i.brand,i.name].filter(Boolean).join(' ')||'Parfum'):[i.type,i.brand].filter(Boolean).join(' ');
+const pInfo=i=>i.cat==='parfum'?PERF.find(p=>norm(p[1])===norm(i.name)&&(!i.brand||norm(p[0])===norm(i.brand))):null;
+const famOf=i=>{const p=pInfo(i);return p?p[2]:''};
+const sub=i=>i.cat==='parfum'?(famOf(i)?famOf(i)+', '+MOML[i.mom].toLowerCase():MOML[i.mom]):[COL[i.color].l,i.name].filter(Boolean).join(', ');
+const meta=i=>i.cat==='parfum'?(()=>{const p=pInfo(i);return sub(i)+(p&&p[4]?', prix '+p[4]:'')+(p&&p[5]?'. Notes : '+p[5]:'')})():[COL[i.color].l,i.name,i.occ.length?'pour '+joinFr(i.occ.map(k=>OCC2[k])):''].filter(Boolean).join(', ');
+function vis(i,h){return i.photo?'<img class="ph-img" src="/_blob/'+esc(i.photo)+'" alt="" loading="lazy" style="height:'+h+'px">':svg(i)}
+function svg(i){
+ const s=P[SHAPE[i.type]]||P.tee;
+ const f=i.cat==='parfum'?(FAMC[famOf(i)]||'#c8d8ea'):(i.color==='motif'?'url(#pat)':COL[i.color].h);
+ return '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="'+f+'" stroke="var(--stroke)" stroke-width="2" stroke-linejoin="round">'+s+'</g><g fill="url(#sh)" stroke="none">'+s+'</g></svg>';
+}
+
+const pool=()=>items.length?items:SAMPLE;
+function wt(i){if(!i.worn)return 1;const d=(new Date(today)-new Date(i.worn))/864e5;return d<3?.25:1}
+function pick(a){if(!a.length)return null;const tot=a.reduce((s,i)=>s+wt(i),0);let r=Math.random()*tot;for(const i of a){r-=wt(i);if(r<=0)return i}return a[a.length-1]}
+function of(c,src){const all=src.filter(i=>i.cat===c);const ok=all.filter(i=>i.et==='ok');return ok.length?ok:all}
+function byOcc(a){const f=a.filter(i=>!i.occ.length||i.occ.includes(occ));return f.length?f:a}
+function pref(a,types){const f=a.filter(i=>types.includes(i.type));return f.length?f:a}
+function cands(k,src,o){
+ const sport=occ==='sport';
+ if(k==='haut'){const a=byOcc(of('haut',src));if(sport)return pref(a,['T-shirt','Sweat','Sweat à capuche','Polo']);if(met==='froid')return pref(a,['Pull','Sweat','Sweat à capuche','Chemise']);if(met==='chaud')return pref(a,['T-shirt','Polo','Chemise']);if(occ!=='quotidien')return pref(a,['Chemise','Polo','Pull','T-shirt']);return a}
+ if(k==='bas'){let a=byOcc(of('bas',src));if(sport)return pref(a,['Jogging','Short']);if(met!=='chaud')a=pref(a,['Jean','Chino','Pantalon','Jogging']);if(occ!=='quotidien')a=pref(a,['Jean','Chino','Pantalon','Short']);return a}
+ if(k==='veste'){if(met==='chaud')return[];const a=byOcc(of('veste',src));if(met==='froid')return pref(a,['Manteau','Doudoune']);return pref(a,['Veste','Surchemise','Coupe-vent'])}
+ if(k==='chaussures'){const a=byOcc(of('chaussures',src));if(sport)return pref(a,['Chaussures de sport','Baskets']);if(occ==='soiree')return pref(a,['Chaussures de ville','Bottines','Baskets']);return pref(a,['Baskets','Bottines','Chaussures de ville'])}
+ if(k==='parfum'){if(sport)return[];const a=of('parfum',src);const want=occ==='soiree'?'soir':'jour';let f=a.filter(i=>i.mom===want||i.mom==='both');if(!f.length)f=a;const fams=met==='froid'?SEAS.hiver.fam:met==='chaud'?SEAS.ete.fam:['Aromatique','Boisé','Frais','Épicé'];const g=f.filter(i=>fams.includes(famOf(i)));return g.length?g:f}
+ if(k==='accessoire'){
+  const a=of('accessoire',src);if(!a.length)return[];
+  if(met==='froid'&&occ!=='soiree'){const w=a.filter(i=>i.type==='Bonnet'||i.type==='Écharpe');if(w.length)return w}
+  const b=o&&o.bas;
+  if(b&&['Jean','Chino','Pantalon'].includes(b.type)){const be=a.filter(i=>i.type==='Ceinture');if(be.length){const c=o.chaussures;const m=c?be.filter(i=>i.color===c.color):[];return m.length?m:be}}
+  const w=a.filter(i=>i.type==='Montre');if(w.length)return w;
+  if(sport){const c=a.filter(i=>i.type==='Casquette');return c}
+  return a.filter(i=>i.type!=='Sac');
+ }
+ return[];
+}
+const stat=o=>['haut','bas','veste','chaussures'].map(k=>o[k]).filter(i=>i&&!nn(i));
+function gen(){
+ const src=pool(),prev=outfit;
+ const H=cands('haut',src),B=cands('bas',src),V=cands('veste',src),C=cands('chaussures',src);
+ let best=null,bs=99;
+ for(let t=0;t<60;t++){
+  const o={haut:pick(H),bas:pick(B),veste:pick(V),chaussures:pick(C)};
+  if(t<40&&prev.haut&&o.haut&&prev.bas&&o.bas&&o.haut.id===prev.haut.id&&o.bas.id===prev.bas.id&&(H.length>1||B.length>1))continue;
+  const s=stat(o).length;
+  if(s<bs){bs=s;best=o}
+  if(s<=1)break;
+ }
+ best=best||{};
+ best.accessoire=pick(cands('accessoire',src,best));
+ best.parfum=pick(cands('parfum',src,best));
+ outfit=best;renderOutfit();
+}
+function swap(k){
+ const src=pool(),cur=outfit[k]&&outfit[k].id;
+ const others=cands(k,src,outfit).filter(i=>i.id!==cur);
+ if(!others.length){toast(k==='parfum'?"Pas d'autre parfum pour ce moment.":"Pas d'autre pièce qui va ici. Ajoute-en une plus bas.");return}
+ const lim=Math.max(1,stat(outfit).length);
+ let o=null;
+ for(let t=0;t<30;t++){const c=pick(others);const n=Object.assign({},outfit,{[k]:c});o=n;if(stat(n).length<=lim)break}
+ outfit=o;
+ if(k==='bas'||k==='chaussures'){const a=outfit.accessoire;if(a&&a.type==='Ceinture')outfit.accessoire=pick(cands('accessoire',src,outfit))}
+ renderOutfit();
+}
+function syncOutfit(){
+ const src=pool();let bad=false;
+ for(const k in outfit){const i=outfit[k];if(!i)continue;const f=src.find(x=>x.id===i.id);if(f)outfit[k]=f;else bad=true}
+ for(const k of ['haut','bas','veste','chaussures','parfum'])if(!outfit[k]&&cands(k,src,outfit).length)bad=true;
+ if(bad||!Object.keys(outfit).length)gen();
+}
+function explain(){
+ if(!outfit.haut&&!outfit.bas)return "Ajoute au moins un haut et un bas pour avoir une tenue.";
+ const s=stat(outfit);let t;
+ if(!s.length)t="Que des couleurs neutres : tout va ensemble, tu ne peux pas te tromper.";
+ else if(s.length===1)t="Une seule pièce qui ressort ("+COL[s[0].color].l.toLowerCase()+"), le reste neutre : c'est équilibré.";
+ else t="Plusieurs couleurs fortes ensemble : ajoute des basiques neutres (noir, blanc, gris, marine) pour des tenues plus simples.";
+ if(met==='froid'&&!outfit.veste)t+=" Il fait froid et tu n'as pas encore de manteau.";
+ const a=outfit.accessoire;if(a&&a.type==='Ceinture'&&outfit.chaussures&&a.color===outfit.chaussures.color)t+=" Ceinture de la même couleur que les chaussures : c'est le détail qui fait propre.";
+ return t;
+}
+function chips(el,list,isOn,fn){
+ el.innerHTML=list.map(([k,l])=>'<button type="button" class="chip" aria-pressed="'+isOn(k)+'" data-k="'+k+'">'+l+'</button>').join('');
+ el.onclick=e=>{const b=e.target.closest('[data-k]');if(b)fn(b.dataset.k)};
+}
+function renderTop(){
+ chips($('occs'),OCC,k=>k===occ,k=>{occ=k;renderTop();gen()});
+ chips($('mets'),MET,k=>k===met,k=>{met=k;renderTop();gen()});
+}
+function renderOutfit(){
+ const ex=!items.length;
+ $('lay').innerHTML=SLOTS.map(([k,l,ar])=>{
+  const i=outfit[k];
+  if(!i){const w=k==='veste'&&met==='chaud'?"Pas besoin aujourd'hui":k==='parfum'&&occ==='sport'?'Pas pour le sport':"Rien ici pour l'instant";return '<div class="slot empty" style="grid-area:'+ar+'"><span class="k">'+l+'</span><span>'+w+'</span></div>'}
+  return '<button type="button" class="slot" style="grid-area:'+ar+'" data-swap="'+k+'" aria-label="'+l+' : '+esc(title(i))+'. Changer">'+vis(i,110)+'<span class="k">'+l+'</span><span class="n">'+esc(title(i))+'</span><span class="k">'+esc(k==='parfum'&&sprays()?sub(i)+'. '+sprays():sub(i))+'</span><span class="sw">Changer →</span></button>';
+ }).join('');
+ $('why').textContent=explain();
+ $('ex').textContent=ex?'Exemple pour te montrer : ajoute tes affaires plus bas et tes vraies tenues apparaîtront ici.':'Touche une pièce pour la changer.';
+ $('wear').disabled=ex;
+}
+function combos(){
+ const g=c=>items.filter(i=>i.cat===c&&i.et==='ok');const H=g('haut'),B=g('bas'),C=g('chaussures');
+ if(!H.length||!B.length)return 0;const CC=C.length?C:[null];let n=0;
+ for(const h of H)for(const b of B)for(const c of CC)if([h,b,c].filter(i=>i&&!nn(i)).length<=1)n++;
+ return n;
+}
+function renderList(){
+ const cnt={};CATS.forEach(([k])=>cnt[k]=items.filter(i=>i.cat===k).length);
+ chips($('flt'),[['all','Tout ('+items.length+')']].concat(CATS.map(([k,l])=>[k,l+' ('+cnt[k]+')'])),k=>k===fl,k=>{fl=k;renderList()});
+ const ord={};CATS.forEach(([k],n)=>ord[k]=n);
+ const vis=items.filter(i=>fl==='all'||i.cat===fl).sort((a,b)=>ord[a.cat]-ord[b.cat]||TYPES[a.cat].indexOf(a.type)-TYPES[b.cat].indexOf(b.type)||a.t-b.t);
+ $('list').innerHTML=vis.length?vis.map(i=>'<li class="it">'+(i.photo?'<img class="ph-img" src="/_blob/'+esc(i.photo)+'" alt="" loading="lazy" style="width:100%;aspect-ratio:1">':svg(i))+'<div><div class="n">'+esc(title(i))+(i.et!=='ok'?'<span class="tag">'+ETL[i.et]+'</span>':'')+'</div><div class="m">'+esc(meta(i))+'</div></div><div class="ib"><button type="button" data-ed="'+esc(i.id)+'">Modifier</button><button type="button" class="del" data-del="'+esc(i.id)+'">Supprimer</button></div></li>').join(''):'<li class="empty">'+(items.length?'Rien dans cette catégorie pour l\'instant.':'Ta garde-robe est vide. Commence par ce que tu portes le plus : tes hauts, tes bas et tes chaussures.')+'</li>';
+ const n=items.length,c=combos();
+ $('count').textContent=n?n+' pièce'+(n>1?'s':'')+' dans ta garde-robe'+(c?', '+c+' tenue'+(c>1?'s':'')+' possible'+(c>1?'s':'')+'.':'.'):"Tes vêtements, chaussures et parfums, et quoi mettre aujourd'hui.";
+}
+function renderBuy(){
+ const ok=items.filter(i=>i.et==='ok');let done=0;
+ $('ess').innerHTML=ESS.map(([t,s,fn,need])=>{const have=ok.filter(fn).length;const y=have>=need;if(y)done++;const prog=need>1&&!y&&have?' ('+have+' sur '+need+')':'';return '<li class="'+(y?'ok':'')+'"><span class="ck" aria-hidden="true">'+(y?'✓':'')+'</span><div><div class="t">'+t+prog+'</div><div class="s">'+(y?'Tu l\'as':s)+'</div></div></li>'}).join('');
+ $('buyl').textContent=items.length?done+' basiques sur '+ESS.length+'. Achète ceux qui manquent dans cet ordre, petit à petit.':'Ajoute tes affaires pour voir les basiques qui te manquent.';
+ $('bar').style.width=Math.round(done/ESS.length*100)+'%';
+ const rep=items.filter(i=>i.et!=='ok');
+ $('rep').innerHTML=rep.length?'<h3>À vendre ou à remplacer</h3><p>'+esc(joinFr(rep.map(i=>title(i)+' '+(i.cat==='parfum'?'':COL[i.color].l.toLowerCase()).trim())))+'. Vends ce qui n\'est plus à ta taille sur Vinted : ça finance les basiques qui manquent.</p>':'';
+}
+function renderForm(){
+ chips($('fcat'),CATS.map(([k])=>[k,CAT1[k]]),k=>k===form.cat,k=>{if(k!==form.cat){form.cat=k;form.type=TYPES[k][0];renderForm()}});
+ $('ftype').innerHTML=TYPES[form.cat].map(t=>'<option'+(t===form.type?' selected':'')+'>'+t+'</option>').join('');
+ const p=form.cat==='parfum';
+ $('wtype').hidden=p;$('wcol').hidden=p;$('wocc').hidden=p;$('wmom').hidden=!p;$('wname').hidden=p;
+ $('lbrand').textContent=p?'Parfum':'Marque ou modèle';
+ const vb=$('vbrand'),cur=p?[form.brand,form.name].filter(Boolean).join(' '):form.brand;
+ vb.textContent=cur||(p?'Choisir un parfum connu ou écrire son nom':'Choisir une marque ou un modèle');vb.className=cur?'':'ph';
+ renderPrev();
+ $('fcol').innerHTML=COLORS.map(([k,l,h])=>'<button type="button" aria-pressed="'+(k===form.color)+'" data-k="'+k+'" title="'+l+'" aria-label="'+l+'" style="background:'+(h||'repeating-linear-gradient(45deg,#c63a2c 0 5px,#e2b400 5px 10px)')+'"></button>').join('');
+ $('colname').textContent='('+COL[form.color].l+')';
+ chips($('focc'),OCC,k=>form.occ.includes(k),k=>{form.occ=form.occ.includes(k)?form.occ.filter(x=>x!==k):form.occ.concat(k);renderForm()});
+ chips($('fmom'),MOM,k=>k===form.mom,k=>{form.mom=k;renderForm()});
+ chips($('fet'),ET,k=>k===form.et,k=>{form.et=k;renderForm()});
+}
+function resetForm(){const c=form.cat;edit=null;form=blank(c);clearPhoto();$('fname').value='';$('fsub').textContent='Ajouter';$('fcancel').hidden=true;$('ferr').textContent='';renderForm()}
+function startEdit(id){
+ const i=items.find(x=>x.id===id);if(!i)return;
+ clearPhoto();
+ edit=id;form={cat:i.cat,type:i.type,color:i.color,brand:i.brand,name:i.cat==='parfum'?i.name:'',photo:i.photo,occ:i.occ.slice(),mom:i.mom,et:i.et};
+ $('fname').value=i.cat==='parfum'?'':i.name;$('fsub').textContent='Enregistrer';$('fcancel').hidden=false;renderForm();
+ $('ajouter').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function renderAll(){renderList();renderBuy();syncOutfit();renderOutfit();renderPf()}
+let tt;
+function toast(msg,undo){
+ $('tmsg').textContent=msg;const u=$('tundo');u.hidden=!undo;u.onclick=undo?()=>{undo();$('toast').hidden=true}:null;
+ $('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('toast').hidden=true},undo?6000:3000);
+}
+
+$('ftype').onchange=()=>{form.type=$('ftype').value};
+$('fcol').onclick=e=>{const b=e.target.closest('[data-k]');if(b){form.color=b.dataset.k;renderForm()}};
+$('fcancel').onclick=resetForm;
+let saving=false;
+$('form').onsubmit=async e=>{
+ e.preventDefault();if(saving)return;
+ const p=form.cat==='parfum',name=p?form.name.slice(0,60):$('fname').value.trim().slice(0,60);
+ if(p&&!name){$('ferr').textContent='Choisis ton parfum dans la liste ou écris son nom.';$('bbrand').focus();return}
+ $('ferr').textContent='';
+ const old=edit?items.find(x=>x.id===edit):null;
+ let photo=form.photo||'';
+ if(pending){
+  const a=await assetsP;
+  if(a){saving=true;$('fsub').disabled=true;$('fsub').textContent='Envoi de la photo…';
+   try{const r=await a.upload(pending);if(r&&okId(String(r.id)))photo=String(r.id)}catch(err){toast("La photo n'a pas pu être enregistrée : la pièce est gardée sans photo.")}
+   saving=false;$('fsub').disabled=false;
+  }
+ }
+ const it={id:old?old.id:newId(),cat:form.cat,type:p?'Parfum':form.type,color:p?'blanc':form.color,brand:form.brand.slice(0,40),name,photo,occ:p?[]:form.occ.slice(),mom:form.mom,et:form.et,worn:old?old.worn:'',t:old?old.t:Date.now()};
+ const wasEmpty=!items.length;
+ put(it);toast(old?'Modifié : '+title(it):'Ajouté : '+title(it));
+ resetForm();if(wasEmpty)outfit={};renderAll();
+};
+
+/* ---- Photo + reconnaissance ---- */
+const use=n=>{try{return window.claude&&window.claude.use?Promise.resolve(window.claude.use(n)).catch(()=>null):Promise.resolve(null)}catch(e){return Promise.resolve(null)}};
+const sampleP=use('sample'),assetsP=use('assets');
+let pending=null,pendingUrl='',ctl=null,canSee=true;
+function clearPhoto(){if(ctl){ctl.abort();ctl=null}pending=null;if(pendingUrl){URL.revokeObjectURL(pendingUrl);pendingUrl=''}$('fphoto').value='';$('pstat').textContent='';$('pstop').hidden=true;$('pretry').hidden=true}
+function renderPrev(){
+ const src=pendingUrl||(form.photo?'/_blob/'+form.photo:'');
+ $('prev').hidden=!src;if(src&&$('pimg').getAttribute('src')!==src)$('pimg').src=src;
+ $('bphoto').textContent=src?'Changer la photo':'Prendre en photo';
+}
+function shrink(file,max){return new Promise((res,rej)=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const r=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*r));c.height=Math.max(1,Math.round(im.naturalHeight*r));c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('blob')),'image/jpeg',.84)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('decode'))};im.src=u})}
+$('bphoto').onclick=()=>$('fphoto').click();
+$('fphoto').onchange=async()=>{
+ const f=$('fphoto').files&&$('fphoto').files[0];if(!f)return;
+ let b;try{b=await shrink(f,1000)}catch(e){$('pstat').textContent="Cette photo ne s'ouvre pas. Essaie une autre photo.";$('prev').hidden=false;return}
+ if(ctl){ctl.abort();ctl=null}
+ if(pendingUrl)URL.revokeObjectURL(pendingUrl);
+ pending=b;pendingUrl=URL.createObjectURL(b);renderPrev();recognize();
+};
+$('pdel').onclick=()=>{clearPhoto();form.photo='';renderPrev()};
+$('pstop').onclick=()=>{if(ctl)ctl.abort()};
+$('pretry').onclick=()=>recognize();
+const typeList=Object.keys(TYPES).map(c=>c+' = '+TYPES[c].join(', ')).join(' ; ');
+const PROMPT='Tu aides un jeune homme à ranger sa garde-robe. La photo montre UNE pièce : vêtement, chaussures, accessoire ou parfum. S\'il y en a plusieurs, prends la plus visible au centre.\n'
++'Réponds uniquement avec un objet JSON de cette forme :\n{"cat":"haut","type":"T-shirt","color":"noir","brand":"","name":"","mom":"both","sure":true,"why":""}\n'
++'Règles :\n- cat : haut, bas, veste, chaussures, accessoire ou parfum.\n- type : exactement une valeur de la liste de sa catégorie : '+typeList+'.\n'
++'- color : la couleur principale, une seule clé parmi : '+COLORS.map(c=>c[0]).join(', ')+' ("motif" si imprimé ou plusieurs couleurs fortes). Pour un parfum : "blanc".\n'
++'- brand : la marque uniquement si un logo, une étiquette ou un design très reconnaissable la montre clairement, sinon "". N\'invente jamais.\n'
++'- name : pour un parfum, son nom exact (sans la marque), si possible tel qu\'écrit dans cette liste : '+PERF.map(p=>p[0]+' '+p[1]).join(' ; ')+'. '
++'Pour un vêtement ou des chaussures : le modèle s\'il est reconnaissable (ex. Air Force 1, Samba, Nuptse, Tech Fleece, 501), sinon un détail court utile (ex. col rond, à capuche, logo brodé), ou "".\n'
++'- mom : pour un parfum "jour", "soir" ou "both" ; sinon "both".\n- sure : false si la photo est floue, mal cadrée ou si tu hésites.\n'
++'- why : une phrase courte en français, en tutoyant, qui dit ce que tu vois.';
+function brandFix(b){const n=norm(b);if(!n)return'';const all=BRANDS.concat(PERF.map(p=>p[0]));const f=all.find(x=>norm(x)===n);return f||str(b,40)}
+function applyGuess(r){
+ if(!r||typeof r!=='object'||!TYPES[r.cat])throw{code:'invalid_json'};
+ const cat=r.cat,p=cat==='parfum';
+ const nf=Object.assign({},form,{cat,type:TYPES[cat].includes(r.type)?r.type:TYPES[cat][0]});
+ if(!p&&COL[r.color])nf.color=r.color;
+ const brand=brandFix(r.brand),name=str(r.name,60);
+ if(p){
+  const m=PERF.find(x=>norm(x[1])===norm(name)&&(!brand||norm(x[0])===norm(brand)))||PERF.find(x=>norm(name)&&norm(x[0]+' '+x[1]).includes(norm(name)));
+  if(m){nf.brand=m[0];nf.name=m[1];nf.mom=m[3]}else{nf.brand=brand;nf.name=name;nf.mom=MOML[r.mom]?r.mom:'both'}
+ }else{nf.brand=brand||nf.brand;$('fname').value=name}
+ form=nf;renderForm();
+ const why=str(r.why,200);
+ $('pstat').textContent=(why?why+' ':'')+(r.sure===false?'Je ne suis pas sûr à 100 %. ':'')+'Vérifie, corrige si besoin, puis touche Ajouter.';
+}
+async function recognize(){
+ if(!pending)return;
+ const s=await sampleP;let lim=null;
+ if(s&&canSee){try{lim=await s.limits()}catch(e){lim=null}}
+ if(!s||!canSee||!lim||!lim.images){$('pstat').textContent='Photo gardée. La reconnaissance automatique n\'est pas disponible ici : remplis les infos à la main.';return}
+ const me=new AbortController();ctl=me;
+ $('pstat').textContent='Claude regarde ta photo…';$('pstop').hidden=false;$('pretry').hidden=true;
+ try{const r=await s.json(PROMPT,{images:[pending],signal:me.signal});if(ctl===me)applyGuess(r)}
+ catch(e){
+  if(ctl!==me)return;const c=e&&e.code;
+  if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed','images_unavailable'].includes(c)){canSee=false;$('pstat').textContent='La reconnaissance n\'est pas disponible : remplis les infos à la main.'}
+  else if(c==='cancelled')$('pstat').textContent='Analyse arrêtée.';
+  else if(c==='rate_limited')$('pstat').textContent='Trop de demandes pour le moment. Réessaie dans un petit moment.';
+  else if(c==='image_rejected')$('pstat').textContent='Cette photo ne passe pas. Essaie une autre photo.';
+  else if(c==='session_expired')$('pstat').textContent='Reconnecte-toi à Claude puis réessaie.';
+  else $('pstat').textContent='Je n\'ai pas réussi à reconnaître la pièce. Réessaie avec une photo plus nette, ou remplis à la main.';
+  $('pretry').hidden=!canSee||c==='image_rejected'||c==='session_expired';
+ }
+ finally{if(ctl===me){ctl=null;$('pstop').hidden=true}}
+}
+
+/* ---- Menu de sélection ---- */
+let pk=[];
+function openPick(){
+ const p=form.cat==='parfum';
+ $('pkt').textContent=p?'Choisir un parfum':'Marque ou modèle';
+ $('pkq').placeholder=p?'Rechercher : Sauvage, Dior, Le Male…':'Rechercher : Nike, Air Force 1, Nuptse…';
+ $('pkq').value='';pkf='all';$('ov').hidden=false;renderPick();
+ setTimeout(()=>{try{$('pkq').focus({preventScroll:true})}catch(e){}},50);
+}
+function closePick(){$('ov').hidden=true;$('bbrand').focus()}
+let pkf='all';
+const PKF_P=[['all','Tout'],['top','Top ventes'],['new','Nouveautés'],['eco','Petit prix']],PKF_C=[['all','Tout'],['tend','Tendance 2026'],['top','Valeurs sûres']];
+const BDG={top:'Top ventes',new:'Nouveau',tend:'Tendance'};
+const bdg=f=>f&&BDG[f]?'<span class="bdg'+(f==='top'?'':' alt')+'">'+BDG[f]+'</span>':'';
+function renderPick(){
+ const q=norm($('pkq').value),p=form.cat==='parfum',hit=s=>!q||norm(s).includes(q);
+ chips($('pkf'),p?PKF_P:PKF_C,k=>k===pkf,k=>{pkf=k;renderPick()});
+ $('pkn').textContent=p?'Prix du plus petit flacon : € moins de 60 €, €€ de 60 à 100 €, €€€ plus de 100 €. Relevés sur Sephora et d\'autres parfumeries en ligne en décembre 2026 : ils changent avec les promos.':'Modèles tendance relevés dans la presse mode et sur les sites des marques en décembre 2026.';
+ const okF=f=>pkf==='all'||f===pkf;
+ const rows=[];
+ if(p){
+  PERF.filter(x=>hit(x[0]+' '+x[1])&&(pkf==='eco'?x[4]==='€':okF(x[6]))).forEach(x=>rows.push({k:'p',b:x[0],n:x[1],f:x[2],m:x[3],pr:x[4],no:x[5],fl:x[6]}));
+  if(q)rows.push({k:'c',q:$('pkq').value.trim()});
+ }else{
+  const ms=MODELS.filter(x=>hit(x[0]+' '+x[1])&&okF(x[5])).sort((a,b)=>(a[2]===form.cat?0:1)-(b[2]===form.cat?0:1));
+  if(!q&&pkf==='all')rows.push({k:'none'});
+  if(ms.length){rows.push({k:'g',t:'Modèles connus'});ms.forEach(x=>rows.push({k:'m',b:x[0],n:x[1],c:x[2],t:x[3],pr:x[4],fl:x[5]}))}
+  const bs=pkf==='all'?BRANDS.filter(hit):[];
+  if(bs.length){rows.push({k:'g',t:'Marques'});bs.forEach(b=>rows.push({k:'b',b}))}
+  if(q&&!BRANDS.some(b=>norm(b)===q))rows.push({k:'c',q:$('pkq').value.trim()});
+ }
+ pk=rows;
+ $('pkl').innerHTML=rows.map((r,n)=>{
+  if(r.k==='g')return '<li class="grp">'+r.t+'</li>';
+  let h;
+  if(r.k==='p')h='<small>'+esc(r.b)+'</small><b>'+esc(r.n)+'</b>'+bdg(r.fl)+'<small>'+esc(r.f)+', '+MOML[r.m].toLowerCase()+(r.pr?', prix '+r.pr:'')+'</small>'+(r.no?'<small>Notes : '+esc(r.no)+'</small>':'');
+  else if(r.k==='m')h='<b>'+esc(r.b+' '+r.n)+'</b>'+bdg(r.fl)+'<small>'+esc(r.t)+(r.pr?', '+esc(r.pr):'')+'</small>';
+  else if(r.k==='b')h='<b>'+esc(r.b)+'</b>';
+  else if(r.k==='none')h='<b>Sans marque</b><small>Ou marque inconnue</small>';
+  else h='<b>Utiliser « '+esc(r.q)+' »</b><small>'+(p?'Ton parfum n\'est pas dans la liste':'Ta marque n\'est pas dans la liste')+'</small>';
+  return '<li><button type="button" data-i="'+n+'">'+h+'</button></li>';
+ }).join('')||'<li class="empty">Rien trouvé avec ce filtre.</li>';
+}
+$('bbrand').onclick=openPick;
+$('pkx').onclick=closePick;
+$('ov').onclick=e=>{if(e.target===$('ov'))closePick()};
+$('pkq').oninput=renderPick;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ov').hidden)closePick()});
+$('pkl').onclick=e=>{
+ const b=e.target.closest('[data-i]');if(!b)return;const r=pk[+b.dataset.i];if(!r)return;
+ if(r.k==='p'){form.brand=r.b;form.name=r.n;form.mom=r.m}
+ else if(r.k==='m'){form.cat=r.c;form.type=r.t;form.brand=r.b;$('fname').value=r.n}
+ else if(r.k==='b')form.brand=r.b;
+ else if(r.k==='none')form.brand='';
+ else if(r.k==='c'){if(form.cat==='parfum'){form.brand='';form.name=r.q.slice(0,60)}else form.brand=r.q.slice(0,40)}
+ renderForm();closePick();
+};
+$('lay').onclick=e=>{const b=e.target.closest('[data-swap]');if(b)swap(b.dataset.swap)};
+$('regen').onclick=gen;
+$('wear').onclick=()=>{
+ if(!items.length)return;today=ymd(new Date());
+ for(const k in outfit){const i=outfit[k];if(i){const n=Object.assign({},i,{worn:today});put(n);outfit[k]=n}}
+ toast('Noté. Ces pièces seront moins proposées pendant 3 jours.');
+};
+$('list').onclick=e=>{
+ const ed=e.target.closest('[data-ed]');if(ed){startEdit(ed.dataset.ed);return}
+ const d=e.target.closest('[data-del]');if(!d)return;
+ if(!d.hasAttribute('data-armed')){d.setAttribute('data-armed','');d.textContent='Confirmer';setTimeout(()=>{if(d.isConnected){d.removeAttribute('data-armed');d.textContent='Supprimer'}},3000);return}
+ const i=items.find(x=>x.id===d.dataset.del);if(!i)return;
+ lastDel=i;remove(i.id);if(edit===i.id)resetForm();renderAll();
+ toast('Supprimé : '+title(i),()=>{if(lastDel){put(lastDel);lastDel=null;renderAll()}});
+};
+
+/* ---- Conseiller parfum ---- */
+const FAMC={Frais:'#79c6da',Aromatique:'#8dbb86',Boisé:'#b48a5c',Ambré:'#dba640',Épicé:'#c9573d',Cuir:'#82604b'};
+const SEAS={
+ printemps:{l:'Printemps',fam:['Frais','Aromatique','Boisé'],conc:'Eau de toilette',spr:'2',txt:'Frais et aromatique : agrumes, lavande, un peu de bois. On sort des parfums lourds de l\'hiver.'},
+ ete:{l:'Été',fam:['Frais','Aromatique'],conc:'Eau de toilette',spr:'1 à 2',txt:'Frais, agrumes, notes marines. Mets-en un peu moins : la chaleur amplifie tout, et les parfums sucrés deviennent écœurants.'},
+ automne:{l:'Automne',fam:['Boisé','Épicé','Cuir','Aromatique'],conc:'Eau de toilette ou eau de parfum',spr:'2 à 3',txt:'Boisé, épicé, cuir doux. Le bon moment pour des parfums un peu plus profonds.'},
+ hiver:{l:'Hiver',fam:['Ambré','Épicé','Boisé','Cuir'],conc:'Eau de parfum, Parfum ou Elixir',spr:'2 à 3',txt:'Chaud et enveloppant : vanille, fève tonka, ambre, épices. Le froid atténue les odeurs, tu peux choisir plus intense.'}
+};
+const curSeason=()=>{const m=new Date().getMonth();return m>=2&&m<=4?'printemps':m>=5&&m<=7?'ete':m>=8&&m<=10?'automne':'hiver'};
+let seas=curSeason();
+const PICKS=[
+ ['Chanel','Bleu de Chanel','Tous les jours','Élégant, il va avec tout et toute l\'année. Le choix sûr pour un premier beau parfum.',['printemps','ete','automne','hiver']],
+ ['Hermès','Terre d\'Hermès','Tous les jours','Agrumes et bois : très classe, et original pour ton âge. Parfait au boulot.',['printemps','automne','hiver']],
+ ['Emporio Armani','Stronger With You Intensely','Hiver et soirées','Chaud et sucré, il plaît beaucoup. À garder pour l\'hiver et le soir.',['automne','hiver']],
+ ['Dior','Dior Homme Intense','Hiver et soirées','Iris, bois et vanille : le plus raffiné de la sélection. Pour les grandes occasions.',['automne','hiver']],
+ ['Giorgio Armani','Acqua di Giò','Été','Le grand classique frais et marin des journées chaudes.',['printemps','ete']],
+ ['Chanel','Allure Homme Sport','Été','Frais et propre, parfait pour l\'été et après le sport.',['printemps','ete']],
+ ['Lacoste','L.12.12 Bleu','Nouveauté 2026','Yuzu, gingembre et lavande : frais et moderne.',['printemps','ete']],
+ ['Calvin Klein','CK One','Petit budget','Frais, léger, pas cher : idéal pour commencer et pour l\'été.',['printemps','ete']],
+ ['Jean Paul Gaultier','Le Male','Petit budget','Menthe, lavande, vanille : un classique d\'hiver à petit prix.',['automne','hiver']],
+ ['Diesel','Only The Brave','Petit budget','Boisé et abordable, il passe partout.',['printemps','automne','hiver']]
+];
+const pRow=(b,n)=>PERF.find(p=>p[0]===b&&p[1]===n);
+function bottle(fam){const c=FAMC[fam]||'#c3c7cd';return '<svg viewBox="0 0 64 84" aria-hidden="true"><rect x="22" y="2" width="20" height="13" rx="2" fill="#2a2a2a" stroke="#777" stroke-width="1.2"/><rect x="26" y="15" width="12" height="7" fill="#3b3b3b"/><rect x="8" y="22" width="48" height="58" rx="11" fill="#141414" stroke="#6a6a6a" stroke-width="1.4"/><rect x="17" y="32" width="30" height="39" rx="6" fill="'+c+'" opacity=".9"/><rect x="20" y="35" width="5" height="33" rx="2.5" fill="#fff" opacity=".22"/></svg>'}
+function sprays(){if(occ==='sport')return'';const hot=met==='chaud';if(occ==='boulot')return hot?'1 pulvérisation':'1 à 2 pulvérisations';if(occ==='soiree')return hot?'2 pulvérisations':'2 à 3 pulvérisations';return hot?'1 à 2 pulvérisations':'2 pulvérisations'}
+function owned(b,n){return items.some(i=>i.cat==='parfum'&&norm(i.name)===norm(n)&&(!i.brand||norm(i.brand)===norm(b)))}
+function pScore(i,s,want){const f=famOf(i),k=SEAS[s].fam.indexOf(f);return (k<0?0:10-k*2)+(i.mom===want?3:i.mom==='both'?2:0)}
+function renderPf(){
+ chips($('seas'),Object.keys(SEAS).map(k=>[k,SEAS[k].l+(k===curSeason()?' (maintenant)':'')]),k=>k===seas,k=>{seas=k;renderPf()});
+ const S=SEAS[seas];
+ $('season').innerHTML='<span class="lab">La saison</span><h3>'+S.l+'</h3><p>'+S.txt+'</p><div class="fams">'+S.fam.map(f=>'<span class="fam"><i style="background:'+FAMC[f]+'"></i>'+f+'</span>').join('')+'</div><dl class="kv"><dt>Concentration</dt><dd>'+S.conc+'</dd><dt>Dose</dt><dd>'+S.spr+' pulvérisations, 1 de moins au boulot</dd></dl>';
+ const mine=items.filter(i=>i.cat==='parfum'&&i.et==='ok');
+ let h='<span class="lab">Dans ta collection</span><h3>Ce que tu portes en '+S.l.toLowerCase()+'</h3>';
+ if(!mine.length)h+='<p>Ajoute tes parfums dans la section 02 : je te dirai lequel porter selon la saison et le moment.</p>';
+ else{
+  const best=w=>mine.slice().sort((a,b)=>pScore(b,seas,w)-pScore(a,seas,w))[0];
+  const line=(lab,i)=>{const f=famOf(i),ok=S.fam.includes(f);return '<div>'+bottle(f)+'<div><small>'+lab+'</small><b>'+esc(title(i))+'</b><small>'+(f?esc(f)+(ok?', parfait pour cette saison':', pas idéal en '+S.l.toLowerCase()+' mais ça passe'):'Famille inconnue')+'</small></div></div>'};
+  const j=best('jour');
+  if(mine.length===1)h+='<div class="wear">'+line('La journée et le soir',j)+'</div>';
+  else{const s=mine.filter(x=>x.id!==j.id).sort((a,b)=>pScore(b,seas,'soir')-pScore(a,seas,'soir'))[0];h+='<div class="wear">'+line('La journée et le boulot',j)+line('Le soir',s)+'</div>'}
+  if(!mine.some(i=>S.fam.includes(famOf(i))))h+='<p class="hint" style="font-size:14px;margin-top:12px">Aucun de tes parfums n\'est vraiment fait pour cette saison : regarde la sélection juste en dessous.</p>';
+ }
+ $('mine').innerHTML=h;
+ const list=PICKS.filter(p=>p[4].includes(seas));
+ $('pickl').textContent='Ma sélection pour '+{printemps:'le printemps',ete:'l\'été',automne:'l\'automne',hiver:'l\'hiver'}[seas]+'. Prix du plus petit flacon : € moins de 60 €, €€ de 60 à 100 €, €€€ plus de 100 € (relevés en décembre 2026).';
+ $('picks').innerHTML=list.map((p,n)=>{const r=pRow(p[0],p[1]),f=r?r[2]:'',has=owned(p[0],p[1]);return '<div class="pick">'+bottle(f)+'<span class="w">'+p[2]+'</span><span class="b">'+esc(p[0])+'</span><span class="n">'+esc(p[1])+'</span><span class="b">'+(f?f:'')+(r&&r[4]?', prix '+r[4]:'')+'</span><p class="why">'+p[3]+'</p><button type="button" data-own="'+PICKS.indexOf(p)+'"'+(has?' disabled':'')+'>'+(has?'Dans ta collection':'Je l\'ai déjà, l\'ajouter →')+'</button></div>'}).join('');
+}
+$('picks').onclick=e=>{
+ const b=e.target.closest('[data-own]');if(!b||b.disabled)return;const p=PICKS[+b.dataset.own];if(!p)return;
+ const r=pRow(p[0],p[1]);const wasEmpty=!items.length;
+ put({id:newId(),cat:'parfum',type:'Parfum',color:'blanc',brand:p[0],name:p[1],photo:'',occ:[],mom:r?r[3]:'both',et:'ok',worn:'',t:Date.now()});
+ toast('Ajouté : '+p[0]+' '+p[1]);if(wasEmpty)outfit={};renderAll();
+};
+
+renderTop();renderForm();renderAll();
+$('store').textContent='Connexion…';
+
+(async()=>{
+ const note=$('store'),local='Sauvegardé sur cet appareil uniquement.';
+ let db=null,u=null,uid=null;
+ try{db=window.claude&&window.claude.use?await window.claude.use('db'):null}catch(e){db=null}
+ try{u=window.claude&&window.claude.use?await window.claude.use('user'):null}catch(e){u=null}
+ try{uid=u&&u.id?await u.id():null}catch(e){uid=null}
+ if(!db||!uid){note.textContent=local;return}
+ try{col=db.collection('data/users/'+uid)}catch(e){note.textContent=local;return}
+ const timer=setTimeout(()=>{note.textContent="Connexion lente : tes affaires s'afficheront dès que possible."},10000);
+ let first=true;
+ col.onSnapshot(snap=>{
+  if(!snap.metadata.fromCache)clearTimeout(timer);
+  if(first&&!snap.metadata.fromCache){
+   first=false;const loc=loadLocal();
+   if(snap.empty&&loc.length){mode='db';items=[];loc.forEach(put);try{localStorage.removeItem(LK)}catch(e){}note.textContent='Sauvegardé dans ton compte.';renderAll();return}
+  }
+  mode='db';items=snap.docs.map(d=>clean(d.data(),d.id)).filter(Boolean);
+  note.textContent='Sauvegardé dans ton compte : tu retrouves tout sur ton téléphone et ton ordi.';
+  renderAll();
+ },()=>{clearTimeout(timer);mode='local';col=null;note.textContent=local});
+})();
+}
+</script>
+</body>
+</html>
